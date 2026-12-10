@@ -1,0 +1,317 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+
+const features = [
+  {
+    num: '01',
+    title: "Today's delivery sheet",
+    desc: 'Who gets what, where, for lunch or dinner on any date, with the kitchen prep count on top. Print it, or copy it as WhatsApp text for the delivery boys.',
+  },
+  {
+    num: '02',
+    title: 'Meal credits that add up',
+    desc: 'Every plan is a number of meals. Record a UPI or cash payment and the credits go up; finalise the day and one credit comes off for each tiffin delivered.',
+  },
+  {
+    num: '03',
+    title: 'Skips without phone calls',
+    desc: 'Customers skip a meal, or a whole trip away, from their own phone before your cutoff. Skipped meals drop off the sheet and are not charged.',
+  },
+  {
+    num: '04',
+    title: 'Your own storefront link',
+    desc: "Your plans, this week's menu and a request form at one link you can share. New requests land in an inbox you confirm on WhatsApp.",
+  },
+  {
+    num: '05',
+    title: 'Recharge reminders',
+    desc: 'A list of customers running low on meals, each with a one-tap WhatsApp reminder ready to send.',
+  },
+  {
+    num: '06',
+    title: 'A link for delivery staff',
+    desc: "Give your staff a read-only list of today's deliveries with addresses, notes and tap-to-call. No login, and nothing else of your business on it.",
+  },
+];
+
+const promises = [
+  { title: 'Every credit has a record', desc: 'Payments, deliveries and corrections are each written as a separate entry, so any balance can be explained line by line.' },
+  { title: 'Each mess sees only its own', desc: 'Your customers, plans and payments are visible only to your login. Customers look up their own plan by phone number, with an optional PIN you set.' },
+  { title: 'Nothing to install', desc: 'Runs in the phone browser. Customers can add the storefront to their home screen like an app.' },
+];
+---
+
+<Layout
+  title="TiffinKit — software for tiffin and mess businesses | SNX Studio"
+  description="TiffinKit is a web app for tiffin and mess owners: the daily delivery sheet, meal credits, customer skips, a storefront link and WhatsApp reminders."
+  keywords="TiffinKit, tiffin service software, mess management app, tiffin delivery sheet, meal subscription India, dabba service software"
+>
+  <Nav />
+  <main>
+    <section class="page-hero">
+      <div class="container-wide">
+        <img src="/tiffinkit/icon.svg" alt="TiffinKit icon" class="sk-icon animate-fade-in-up" width="64" height="64" />
+        <span class="label label-mark animate-fade-in-up">Web app · Pilot</span>
+        <h1 class="page-h1 animate-fade-in-up delay-200">
+          TiffinKit<br/>
+          <span class="accent">the mess, on one sheet.</span>
+        </h1>
+        <p class="lede animate-fade-in-up delay-400" style="max-width: 620px; margin-top: 1.5rem;">
+          For tiffin and mess owners. Plans, payments, skips and the daily delivery list,
+          in place of the register and the WhatsApp messages.
+        </p>
+        <div class="sk-actions animate-fade-in-up delay-400">
+          <a href="mailto:hello@wearesnx.studio?subject=TiffinKit" class="btn-primary">Ask to try it</a>
+          <a href="https://sprink-food.vercel.app/sharma-tiffin" target="_blank" rel="noopener noreferrer" class="sk-link">See a sample storefront</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip">
+      <div class="container-wide stats-strip-inner">
+        <div class="stat">
+          <span class="stat-num numeral">Web app</span>
+          <span class="stat-label">Works on any<br/>phone or laptop.</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num numeral">WhatsApp</span>
+          <span class="stat-label">Reminders and sheets<br/>ready to send.</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num numeral">UPI <span class="plus">+</span> cash</span>
+          <span class="stat-label">Record payments<br/>the way you take them.</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num numeral">Pilot</span>
+          <span class="stat-label">Looking for<br/>first messes.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sk-shots-section">
+      <div class="container-wide">
+        <div class="sk-shots">
+          <figure class="reveal">
+            <img src="/tiffinkit/storefront.png" alt="A mess storefront in TiffinKit showing meal plans and prices" width="600" height="1200" loading="lazy" />
+            <figcaption>Your storefront: plans, menu, requests</figcaption>
+          </figure>
+          <figure class="reveal">
+            <img src="/tiffinkit/dashboard.png" alt="The TiffinKit owner dashboard with today's deliveries and low-credit count" width="600" height="1200" loading="lazy" />
+            <figcaption>Today at a glance</figcaption>
+          </figure>
+          <figure class="reveal">
+            <img src="/tiffinkit/sheet.png" alt="The TiffinKit daily delivery sheet with kitchen prep counts" width="600" height="1200" loading="lazy" />
+            <figcaption>The delivery sheet and prep count</figcaption>
+          </figure>
+        </div>
+        <p class="sk-caption">Screens show sample data.</p>
+      </div>
+    </section>
+
+    <section class="section bg-surface-alt">
+      <div class="container-wide">
+        <span class="label label-mark">What it does</span>
+        <ol class="sk-features" role="list">
+          {features.map((f) => (
+            <li class="reveal">
+              <span class="numeral sk-num">{f.num}</span>
+              <h2>{f.title}</h2>
+              <p>{f.desc}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container-wide">
+        <span class="label label-mark">How it treats your records</span>
+        <ul class="sk-promises" role="list">
+          {promises.map((p) => (
+            <li class="reveal">
+              <h3>{p.title}</h3>
+              <p>{p.desc}</p>
+            </li>
+          ))}
+        </ul>
+        <div class="sk-cta reveal">
+          <h2>Run a tiffin or mess and want to try it?</h2>
+          <a href="mailto:hello@wearesnx.studio?subject=TiffinKit" class="btn-primary">hello@wearesnx.studio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .page-hero {
+    padding-top: calc(78px + clamp(4rem, 8vw, 7rem));
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  .page-h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(3rem, 9vw, 8rem);
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+    margin-top: 1.5rem;
+  }
+  .page-h1 .accent { color: var(--accent); }
+
+  .sk-icon {
+    display: block;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 1.75rem;
+    border-radius: 16px;
+  }
+  .sk-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .sk-link {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .sk-link:hover { color: var(--ink); }
+
+  .stats-strip {
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .stats-strip-inner {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    padding: 0;
+  }
+  .stat {
+    padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.25rem, 2vw, 2rem);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .stat-num .plus { color: var(--accent); }
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  .sk-shots-section { padding: clamp(4rem, 8vw, 7rem) 0; }
+  .sk-shots {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 300px));
+    justify-content: center;
+    gap: clamp(1.25rem, 4vw, 3.5rem);
+  }
+  .sk-shots figure { margin: 0; }
+  .sk-shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 28px;
+    border: 1px solid var(--border-strong);
+  }
+  .sk-shots figcaption,
+  .sk-caption {
+    margin-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.45;
+    color: var(--muted);
+    text-align: center;
+  }
+  .sk-caption { margin-top: 2.5rem; }
+
+  .sk-features,
+  .sk-promises {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 clamp(1.5rem, 3vw, 3rem);
+    margin: 2.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sk-features li,
+  .sk-promises li {
+    padding: 1.75rem 0 2.25rem;
+    border-top: 1px solid var(--border-strong);
+  }
+  .sk-num { color: var(--accent); font-size: 0.9rem; }
+  .sk-features h2,
+  .sk-promises h3 {
+    margin: 0.6rem 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.35rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .sk-promises h3 { margin-top: 0; }
+  .sk-features p,
+  .sk-promises p {
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+
+  .sk-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--ink);
+  }
+  .sk-cta h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    max-width: 16ch;
+  }
+
+  @media (max-width: 860px) {
+    .stats-strip-inner { grid-template-columns: 1fr 1fr; }
+    .stat:nth-child(2n) { border-right: none; }
+    .stat:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+    .sk-shots {
+      grid-template-columns: repeat(3, min(72vw, 280px));
+      justify-content: start;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      margin: 0 calc(-1 * clamp(1.25rem, 4vw, 3rem));
+      padding: 0 clamp(1.25rem, 4vw, 3rem) 1.5rem;
+    }
+    .sk-shots figure { scroll-snap-align: center; }
+    .sk-features,
+    .sk-promises { grid-template-columns: 1fr; }
+  }
+</style>
