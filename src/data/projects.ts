@@ -10,4 +10,6 @@ export const links = {
   mcpElements: 'https://github.com/mcp-elements/ui',
   promptbucket: 'https://github.com/promptbucket/cli',
   fitdash: 'https://play.google.com/store/apps/details?id=app.fitdash',
+  schooldesk: 'https://schooldesk.wearesnx.studio/',
+  specwise: 'https://specwise.wearesnx.studio/',
 };
