@@ -13,3 +13,77 @@ export const links = {
   schooldesk: 'https://schooldesk.wearesnx.studio/',
   specwise: 'https://specwise.wearesnx.studio/',
 };
+
+export const products = [
+  {
+    name: 'SiteKitab',
+    kind: 'Android · Hindi & English',
+    status: 'Early access',
+    summary: 'Site management for house-building contractors: work progress, attendance, payments, material and a khata for every person on site.',
+    link: '/products/sitekitab',
+    size: 'large',
+    shots: ['/sitekitab/home-420.webp', '/sitekitab/site-420.webp'],
+  },
+  {
+    name: 'TiffinKit',
+    kind: 'Web app',
+    status: 'Pilot',
+    summary: 'Plans, payments, skips and the daily delivery sheet for tiffin and mess owners.',
+    link: '/products/tiffinkit',
+  },
+  {
+    name: 'SchoolDesk',
+    kind: 'Web & Android',
+    status: 'Pilot',
+    summary: 'Fees, receipts, attendance, exams and notices for small private schools, with an app for parents.',
+    link: links.schooldesk,
+    external: true,
+  },
+  {
+    name: 'Specwise',
+    kind: 'Web app',
+    status: 'Free plan',
+    summary: 'Turns a requirements document into a Playwright test suite and a traceability matrix for regulated QA teams.',
+    link: links.specwise,
+    external: true,
+  },
+  {
+    name: 'fitdash',
+    kind: 'Android',
+    status: 'On Google Play',
+    summary: 'A calm Health Connect dashboard. No account, no cloud.',
+    link: links.fitdash,
+    external: true,
+  },
+  {
+    name: 'Teamsly',
+    kind: 'Desktop & web · MCP',
+    status: 'Open source',
+    summary: 'A keyboard-first Microsoft Teams client with AI thread summaries and an MCP server for Claude and Cursor.',
+    link: links.teamsly,
+    external: true,
+  },
+  {
+    name: 'Lit Pigeon',
+    kind: 'Web components',
+    status: 'MIT',
+    summary: 'Drag-and-drop email editor. MJML in and out.',
+    link: links.litPigeonDemo,
+    external: true,
+  },
+  {
+    name: 'HealthVault',
+    kind: 'Web app',
+    status: 'In development',
+    summary: 'A family health-records vault: snap a prescription or lab report, check what was read, and follow results over time.',
+    link: 'mailto:hello@wearesnx.studio?subject=HealthVault',
+  },
+  {
+    name: 'GrowTrack',
+    kind: 'Android',
+    status: 'In development',
+    summary: 'Plant care for a shared home garden: watering and repotting reminders for everyone who looks after the plants.',
+    link: 'mailto:hello@wearesnx.studio?subject=GrowTrack',
+  },
+];
+
