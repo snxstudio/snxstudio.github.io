@@ -1,4 +1,4 @@
-import { searouteDownloadsK } from '../data/projects';
+import { products, searouteDownloadsK } from '../data/projects';
 
 export function GET() {
   return new Response(`# SNX Studio
@@ -12,7 +12,11 @@ export function GET() {
 - Work: https://wearesnx.studio/work
 - Open source: https://wearesnx.studio/opensource
 - Blog: https://wearesnx.studio/blog
+- Products: https://wearesnx.studio/products
 - Contact: https://wearesnx.studio/contact
+
+## Products
+${products.map((p) => `- ${p.name} — ${p.summary} ${p.kind}; ${p.status}. ${p.link.startsWith('/') ? 'https://wearesnx.studio' + p.link : p.link}`).join('\n')}
 
 ## Open-source projects
 - mcp-elements/ui — multi-framework UI component library for AI apps; 38 copy-paste components for React, Vue & Angular, including MCP-native primitives (tool-call cards, schema-driven forms, OAuth consent). MIT. https://github.com/mcp-elements/ui
