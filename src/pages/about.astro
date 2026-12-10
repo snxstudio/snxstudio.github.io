@@ -61,15 +61,15 @@ const principles = [
     <section class="stats-strip">
       <div class="container-wide stats-strip-inner">
         <div class="stat">
-          <span class="stat-num numeral">10<span class="plus">+</span></span>
+          <span class="stat-num numeral"><span data-count>10</span><span class="plus">+</span></span>
           <span class="stat-label">Years shipping<br/>at the edge of design and systems.</span>
         </div>
         <div class="stat">
-          <span class="stat-num numeral">20<span class="plus">+</span></span>
+          <span class="stat-num numeral"><span data-count>20</span><span class="plus">+</span></span>
           <span class="stat-label">Open-source packages on<br/>npm, PyPI and the GitHub Marketplace.</span>
         </div>
         <div class="stat">
-          <span class="stat-num numeral">98k</span>
+          <span class="stat-num numeral"><span data-count>98</span>k</span>
           <span class="stat-label">Monthly downloads of our<br/>open-source maritime routing engine.</span>
         </div>
         <div class="stat">
@@ -357,3 +357,24 @@ const principles = [
     .stat:last-child { border-bottom: none; }
   }
 </style>
+
+<script>
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const counters = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        counters.unobserve(entry.target);
+        const el = entry.target as HTMLElement;
+        const target = Number(el.textContent);
+        const start = performance.now();
+        const tick = (now: number) => {
+          const t = Math.min((now - start) / 1400, 1);
+          el.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('[data-count]').forEach((el) => counters.observe(el));
+  }
+</script>

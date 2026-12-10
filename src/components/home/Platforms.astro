@@ -1,0 +1,23 @@
+---
+const platforms = ['npm', 'PyPI', 'Google Play', 'Homebrew', 'GitHub Marketplace', 'MCP', 'Capacitor', 'Microsoft Graph'];
+---
+
+<section class="platforms hairline-top hairline-bottom" aria-label="Where our software ships">
+  <div class="marquee marquee-slow">
+    {[0, 1].map((copy) => (
+      <div class="marquee-track" aria-hidden={copy === 1 ? 'true' : undefined}>
+        {platforms.map((name, i) => (
+          <span class:list={['marquee-item', { outline: i % 2 === 1 }]}>
+            {name}<span class="dot-sep"></span>
+          </span>
+        ))}
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .platforms {
+    padding: clamp(1.75rem, 3vw, 2.5rem) 0;
+  }
+</style>

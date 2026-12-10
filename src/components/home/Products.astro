@@ -1,0 +1,195 @@
+---
+const products = [
+  {
+    name: 'SiteKitab',
+    kind: 'Android · Hindi & English',
+    status: 'Early access',
+    summary: 'Site management for house-building contractors: work progress, attendance, payments, material and a khata for every person on site.',
+    link: '/sitekitab',
+    size: 'large',
+    shots: ['/sitekitab/home-420.webp', '/sitekitab/site-420.webp'],
+  },
+  {
+    name: 'Teamsly',
+    kind: 'Desktop & web · MCP',
+    status: 'Open source',
+    summary: 'A keyboard-first Microsoft Teams client with AI thread summaries and an MCP server for Claude and Cursor.',
+    link: 'https://teamsly.app/',
+    external: true,
+    size: 'wide',
+  },
+  {
+    name: 'Lit Pigeon',
+    kind: 'Web components',
+    status: 'MIT',
+    summary: 'Drag-and-drop email editor. MJML in and out.',
+    link: 'https://lit-pigeon.wearesnx.studio/',
+    external: true,
+  },
+  {
+    name: 'fitdash',
+    kind: 'Android',
+    status: 'On Google Play',
+    summary: 'A calm Health Connect dashboard. No account, no cloud.',
+    link: 'https://play.google.com/store/apps/details?id=app.fitdash',
+    external: true,
+  },
+];
+---
+
+<section class="products section" id="products">
+  <div class="container-wide">
+    <header class="products-header reveal">
+      <span class="label label-mark">Our products</span>
+      <h2 class="products-h2">Software we build <span class="products-h2-accent">and run ourselves.</span></h2>
+    </header>
+
+    <div class="bento">
+      {products.map((p) => (
+        <a
+          href={p.link}
+          target={p.external ? '_blank' : undefined}
+          rel={p.external ? 'noopener noreferrer' : undefined}
+          class:list={['bento-card', 'reveal', p.size && `bento-${p.size}`]}
+        >
+          <div class="bento-text">
+            <div class="bento-meta">
+              <span class="label">{p.kind}</span>
+              <span class="stamp">{p.status}</span>
+            </div>
+            <h3 class="bento-name">{p.name}<span class="bento-arrow" aria-hidden="true">↗</span></h3>
+            <p class="bento-summary">{p.summary}</p>
+          </div>
+          {p.shots && (
+            <div class="bento-shots" aria-hidden="true">
+              {p.shots.map((src) => <img src={src} alt="" width="420" height="841" loading="lazy" />)}
+            </div>
+          )}
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  @property --beam-angle {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+  }
+  @keyframes beam-spin {
+    to { --beam-angle: 360deg; }
+  }
+
+  .products-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+  .products-h2 {
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    max-width: 16ch;
+  }
+  .products-h2-accent { color: var(--ink-2); }
+
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: minmax(220px, auto);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .bento-large {
+    grid-column: span 2;
+    grid-row: span 2;
+    background-image: radial-gradient(var(--dot) 1.4px, transparent 1.4px);
+    background-size: 24px 24px;
+  }
+  .bento-wide { grid-column: span 2; }
+
+  .bento-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: clamp(1.5rem, 2.5vw, 2.25rem);
+    background: var(--bg);
+    color: var(--ink);
+    overflow: hidden;
+    transition: background-color 0.35s ease;
+  }
+  .bento-card:hover { background: var(--bg-alt); }
+
+  .bento-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    background: conic-gradient(from var(--beam-angle), transparent 70%, var(--accent) 90%, transparent);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+  .bento-card:hover::before,
+  .bento-card:focus-visible::before {
+    opacity: 1;
+    animation: beam-spin 4s linear infinite;
+  }
+
+  .bento-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .bento-name {
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    letter-spacing: -0.02em;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .bento-large .bento-name { font-size: clamp(2rem, 3.6vw, 3rem); }
+  .bento-arrow {
+    color: var(--accent);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .bento-card:hover .bento-arrow { transform: translate(3px, -3px); }
+  .bento-summary {
+    margin-top: 0.75rem;
+    color: var(--ink-2);
+    line-height: 1.6;
+    max-width: 44ch;
+  }
+
+  .bento-shots {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: -6rem;
+  }
+  .bento-shots img {
+    width: min(42%, 210px);
+    height: auto;
+    border: 1px solid var(--border-strong);
+    border-radius: 20px;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .bento-shots img:last-child { margin-top: 2.5rem; }
+  .bento-card:hover .bento-shots img { transform: translateY(-8px); }
+
+  @media (max-width: 1024px) {
+    .bento { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .bento { grid-template-columns: 1fr; }
+    .bento-large, .bento-wide { grid-column: span 1; }
+    .bento-large { grid-row: span 1; }
+  }
+</style>
