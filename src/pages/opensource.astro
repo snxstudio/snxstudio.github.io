@@ -2,12 +2,13 @@
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import { links } from '../data/projects';
 
 const projects = [
   {
     name: 'mcp-elements/ui',
     repo: 'mcp-elements/ui',
-    url: 'https://github.com/mcp-elements/ui',
+    url: links.mcpElements,
     description: 'A multi-framework component library for AI apps — 38 copy-paste components for React, Vue, and Angular, including MCP-native primitives: tool-call cards, schema-driven forms, and OAuth consent dialogs. Copy the code into your project and own it.',
     language: 'TypeScript',
     color: '#3178C6',
@@ -18,7 +19,7 @@ const projects = [
   {
     name: 'teamsly',
     repo: 'mayurrawte/teamsly',
-    url: 'https://teamsly.app/',
+    url: links.teamsly,
     description: 'A keyboard-first Microsoft Teams client with AI thread summaries, a command palette, voice rooms, and an MCP server that lets Claude read and send messages — the Teams client developers actually want. Self-hostable.',
     language: 'TypeScript',
     color: '#3178C6',
@@ -29,7 +30,7 @@ const projects = [
   {
     name: 'lit-pigeon',
     repo: 'snxstudio/lit-pigeon',
-    url: 'https://lit-pigeon.wearesnx.studio/',
+    url: links.litPigeonDemo,
     description: 'A drag &amp; drop email editor you embed in your own app — web components that export clean, responsive MJML and HTML. The visual editor, without the proprietary SaaS attached.',
     language: 'TypeScript',
     color: '#3178C6',
@@ -51,7 +52,7 @@ const projects = [
   {
     name: 'fitdash',
     repo: 'mayurrawte/fitdash',
-    url: 'https://play.google.com/store/apps/details?id=app.fitdash',
+    url: links.fitdash,
     description: 'A calm, animated Health Connect dashboard for Android — readiness, sleep, activity and trends from whatever your watch or ring records. No account, no cloud, no internet permission. Published on Google Play, with the full source on GitHub.',
     language: 'Kotlin',
     color: '#A97BFF',
@@ -62,7 +63,7 @@ const projects = [
   {
     name: 'promptbucket',
     repo: 'promptbucket/cli',
-    url: 'https://github.com/promptbucket/cli',
+    url: links.promptbucket,
     description: 'A CLI that gives your AI coding agent a persistent memory of your project — personas, instructions, and team-shared memory for Claude Code, Cursor, Cline, and any MCP-compatible client. Installed from a Homebrew tap.',
     language: 'Go',
     color: '#00ADD8',
@@ -73,8 +74,8 @@ const projects = [
   {
     name: 'searoute-ts',
     repo: 'mayurrawte/searoute-ts',
-    url: 'https://github.com/mayurrawte/searoute-ts',
-    description: 'Open-source library that computes the shortest realistic sea-route between any two coordinates on Earth. Sub-5ms median compute, accurate around the world\'s major canals and chokepoints. Quietly powering production logistics platforms.',
+    url: links.searoute,
+    description: 'Open-source library that computes the shortest realistic sea-route between any two coordinates on Earth. Sub-5ms median compute, accurate around the world\'s major canals and chokepoints.',
     language: 'TypeScript',
     color: '#3178C6',
     license: 'MIT',

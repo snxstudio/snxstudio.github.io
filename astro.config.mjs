@@ -10,6 +10,9 @@ export default defineConfig({
     '/sitekitab': '/products/sitekitab',
     '/sitekitab/privacy': '/products/sitekitab/privacy',
     '/tiffinkit': '/products/tiffinkit',
+    '/blog/building-resilient-data-pipelines': '/blog',
+    '/blog/design-systems-that-actually-scale': '/blog',
+    '/blog/edge-computing-industrial-iot': '/blog',
   },
   vite: {
     plugins: [tailwindcss()],

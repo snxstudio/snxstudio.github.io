@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import { links, searouteDownloadsK } from '../data/projects';
 
 const cases = [
   {
@@ -10,16 +11,16 @@ const cases = [
     sector: 'Open Source · Geospatial · TypeScript',
     year: '2022 — Now',
     role: 'Author &amp; maintainer',
-    challenge: 'Sea-route libraries were either commercial, unmaintained, or quietly wrong around the places that matter most — canals and chokepoints. Logistics teams kept rebuilding the same flawed shortest-path over the same bad graph.',
+    challenge: 'Sea-route libraries were either commercial, unmaintained, or quietly wrong around the places that matter most — canals and chokepoints. Teams kept rebuilding the same flawed shortest-path over the same bad graph.',
     approach: 'Open-source it properly. searoute-ts ships the 2025 Eurostat maritime network, canal and strait restrictions (Suez, Panama, Bab-el-Mandeb), vessel-draft gating, K-shortest alternatives, multi-leg waypoints, and ETA from speed — behind a stable, MIT-licensed npm API.',
-    result: 'Now downloaded roughly 98,000 times a month and actively maintained. It is the open-source backbone of everything else we do in logistics.',
+    result: `Now downloaded roughly ${searouteDownloadsK},000 times a month and actively maintained.`,
     metrics: [
-      { value: '97.8k', label: 'npm downloads / month' },
+      { value: `${searouteDownloadsK}k`, label: 'npm downloads / month' },
       { value: 'MIT', label: 'Free, forever' },
       { value: '2022', label: 'Maintained since' },
     ],
     stack: ['TypeScript', 'GeoJSON', 'Eurostat network', 'npm', 'GitHub Actions'],
-    external: 'https://github.com/mayurrawte/searoute-ts',
+    external: links.searoute,
   },
   {
     idx: '02',
@@ -36,7 +37,7 @@ const cases = [
       { value: 'OSS', label: 'Self-hostable' },
     ],
     stack: ['TypeScript', 'Next.js', 'Electron', 'Microsoft Graph', 'MCP'],
-    external: 'https://teamsly.app/',
+    external: links.teamsly,
   },
   {
     idx: '03',
@@ -53,7 +54,7 @@ const cases = [
       { value: 'MJML', label: 'Parse, render, lint' },
     ],
     stack: ['TypeScript', 'Lit', 'MJML', 'React / Vue / Angular / Svelte', 'MCP'],
-    external: 'https://github.com/snxstudio/lit-pigeon',
+    external: links.litPigeonRepo,
   },
   {
     idx: '04',
@@ -70,7 +71,7 @@ const cases = [
       { value: 'MIT', label: 'Copy-paste, no lock-in' },
     ],
     stack: ['TypeScript', 'React', 'Vue', 'Angular', 'Tailwind v4', 'MCP'],
-    external: 'https://github.com/mcp-elements/ui',
+    external: links.mcpElements,
   },
   {
     idx: '05',
@@ -113,19 +114,19 @@ const oss = [
     name: 'mcp-elements/ui',
     desc: 'Copy-paste UI components for AI apps — 38 across React, Vue & Angular, including MCP-native primitives. MIT.',
     lang: 'TypeScript',
-    url: 'https://github.com/mcp-elements/ui',
+    url: links.mcpElements,
   },
   {
     name: 'teamsly',
     desc: 'Keyboard-first Microsoft Teams client with AI summaries and an MCP server for Claude. Self-hostable, AGPL-3.0.',
     lang: 'TypeScript',
-    url: 'https://teamsly.app/',
+    url: links.teamsly,
   },
   {
     name: 'lit-pigeon',
     desc: 'Drag & drop email editor as web components. Exports clean MJML and HTML. MIT.',
     lang: 'TypeScript',
-    url: 'https://lit-pigeon.wearesnx.studio/',
+    url: links.litPigeonDemo,
   },
 ];
 ---
