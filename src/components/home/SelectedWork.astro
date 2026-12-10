@@ -1,5 +1,6 @@
 ---
 import Mark from '../Marks.astro';
+import { links, searouteDownloadsK } from '../../data/projects';
 
 const projects = [
   {
@@ -11,12 +12,12 @@ const projects = [
     stamp: 'MIT · in the wild',
     summary: 'searoute-ts — the shortest realistic sea route between any two points on Earth. Eurostat network, canal and strait restrictions, vessel-draft gating, ETA from speed.',
     metrics: [
-      { value: '97.8k', label: 'npm downloads / month' },
+      { value: `${searouteDownloadsK}k`, label: 'npm downloads / month' },
       { value: 'MIT', label: 'Free, forever' },
       { value: '2022', label: 'Maintained since' },
     ],
     stack: ['TypeScript', 'GeoJSON', 'Eurostat network', 'npm', 'GitHub Actions'],
-    link: 'https://github.com/mayurrawte/searoute-ts',
+    link: links.searoute,
     external: true,
   },
   {
@@ -33,7 +34,7 @@ const projects = [
       { value: 'OSS', label: 'Self-hostable' },
     ],
     stack: ['TypeScript', 'Next.js', 'Electron', 'Microsoft Graph', 'MCP'],
-    link: 'https://teamsly.app/',
+    link: links.teamsly,
     external: true,
   },
   {
@@ -50,7 +51,7 @@ const projects = [
       { value: 'MJML', label: 'Parse, render, lint' },
     ],
     stack: ['TypeScript', 'Lit', 'MJML', 'React / Vue / Angular', 'MCP'],
-    link: 'https://github.com/snxstudio/lit-pigeon',
+    link: links.litPigeonRepo,
     external: true,
   },
   {
@@ -67,7 +68,7 @@ const projects = [
       { value: 'MIT', label: 'No lock-in' },
     ],
     stack: ['TypeScript', 'React', 'Vue', 'Angular', 'Tailwind v4'],
-    link: 'https://github.com/mcp-elements/ui',
+    link: links.mcpElements,
     external: true,
   },
   {
@@ -84,7 +85,7 @@ const projects = [
       { value: 'Brew', label: 'Installed from a Homebrew tap' },
     ],
     stack: ['Go', 'MCP', 'Homebrew'],
-    link: 'https://github.com/promptbucket/cli',
+    link: links.promptbucket,
     external: true,
   },
   {

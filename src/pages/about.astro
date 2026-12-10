@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { searouteDownloadsK } from '../data/projects';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 
@@ -27,7 +28,7 @@ const principles = [
   {
     num: '05',
     title: 'Teardowns, in public.',
-    desc: 'We write theses on broken systems — IRCTC Tatkal, smart-meter rollouts, freight tooling — because writing in public is the cheapest way to be honest.',
+    desc: 'We write theses on broken systems — IRCTC Tatkal, smart-meter rollouts, AI agents trusted with billing — because writing in public is the cheapest way to be honest.',
   },
 ];
 ---
@@ -69,7 +70,7 @@ const principles = [
           <span class="stat-label">Open-source packages on<br/>npm, PyPI and the GitHub Marketplace.</span>
         </div>
         <div class="stat">
-          <span class="stat-num numeral"><span data-count>98</span>k</span>
+          <span class="stat-num numeral"><span data-count>{searouteDownloadsK}</span>k</span>
           <span class="stat-label">Monthly downloads of our<br/>open-source maritime routing engine.</span>
         </div>
         <div class="stat">
