@@ -1,0 +1,319 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Nav from '../../../components/Nav.astro';
+import Footer from '../../../components/Footer.astro';
+
+const features = [
+  {
+    num: '01',
+    title: 'Udhaar for every farmer',
+    desc: 'A sale on credit goes straight into the farmer\'s khata with a date to pay by. Overdue money is shown separately, and a reminder goes from the dealer\'s own WhatsApp.',
+  },
+  {
+    num: '02',
+    title: 'Stock by batch and expiry',
+    desc: 'Stock goes down with every sale. Whatever expires in the next 90 days is on the first screen, and an expired batch cannot be sold.',
+  },
+  {
+    num: '03',
+    title: 'Bills and statements',
+    desc: 'Send a customer bill or a farmer\'s full khata as a PDF, or print it.',
+  },
+  {
+    num: '04',
+    title: 'A list to collect from',
+    desc: 'Who owes how much, village by village, on one sheet to carry along.',
+  },
+  {
+    num: '05',
+    title: 'What to order next',
+    desc: 'Products that sold more in the last 30 days than are left on the shelf, ready to send to the supplier.',
+  },
+  {
+    num: '06',
+    title: 'The month at a glance',
+    desc: 'Sales, purchases, money received and an estimated margin for any month.',
+  },
+];
+
+const promises = [
+  { title: 'It stays on the phone', desc: 'The app has no internet permission. Records leave the phone only when the dealer sends a bill or saves a backup.' },
+  { title: 'No login', desc: 'No account to create and no password to remember. Open the app and start.' },
+  { title: 'No ads, no selling data', desc: 'No advertising, no loan offers and no sharing of a shop\'s books with suppliers.' },
+];
+---
+
+<Layout
+  title="Krishi Kitab — udhaar and stock for agri-input shops | SNX Studio"
+  description="Krishi Kitab is an offline Android app for fertiliser, seed and pesticide shops: farmer udhaar, stock by batch and expiry, bills and monthly summary. In Hindi and English."
+  keywords="Krishi Kitab, agri dealer app, khad beej dukan app, pesticide shop stock, farmer udhaar khata, batch expiry app, Hindi shop app"
+>
+  <Nav />
+  <main>
+    <section class="page-hero">
+      <div class="container-wide">
+        <img src="/krishikitab/icon.svg" alt="Krishi Kitab app icon" class="sk-icon animate-fade-in-up" width="64" height="64" />
+        <span class="label label-mark animate-fade-in-up">Android app · In testing</span>
+        <h1 class="page-h1 animate-fade-in-up delay-200">
+          Krishi Kitab<br/>
+          <span class="accent">the shop's own book.</span>
+        </h1>
+        <p class="lede animate-fade-in-up delay-400" style="max-width: 620px; margin-top: 1.5rem;">
+          For fertiliser, seed and pesticide shops. Farmer udhaar, stock and expiry
+          in one place, in place of the notebook.
+        </p>
+        <div class="sk-actions animate-fade-in-up delay-400">
+          <a href="mailto:hello@wearesnx.studio?subject=Krishi%20Kitab" class="btn-primary">Ask to try it</a>
+          <a href="/krishikitab/" class="sk-link" lang="hi" style="font-family: 'Noto Sans Devanagari', sans-serif; font-size: 0.95rem; letter-spacing: 0;">हिंदी में देखें</a>
+          <a href="/krishikitab/portal/?l=en" class="sk-link">Open on a computer</a>
+          <a href="/products/krishikitab/privacy" class="sk-link">Privacy policy</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip">
+      <div class="container-wide stats-strip-inner">
+        <div class="stat">
+          <span class="stat-num numeral">Android</span>
+          <span class="stat-label">Native app<br/>for phones.</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num numeral">हिंदी <span class="plus">+</span> English</span>
+          <span class="stat-label">The whole app,<br/>in either language.</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num numeral">In testing</span>
+          <span class="stat-label">Starting in<br/>Burhanpur, MP.</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num numeral">Offline</span>
+          <span class="stat-label">No login,<br/>no internet needed.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sk-shots-section">
+      <div class="container-wide">
+        <div class="sk-shots">
+          <figure class="reveal">
+            <img src="/krishikitab/home-en.png" alt="Krishi Kitab first screen with sales today, total udhaar and stock that expires soon" width="640" height="1210" loading="lazy" />
+            <figcaption>Sales today, udhaar and what expires soon</figcaption>
+          </figure>
+          <figure class="reveal">
+            <img src="/krishikitab/farmer-en.png" alt="A farmer account in Krishi Kitab with balance, payments and udhaar" width="640" height="1210" loading="lazy" />
+            <figcaption>One farmer: balance, payments, udhaar</figcaption>
+          </figure>
+          <figure class="reveal">
+            <img src="/krishikitab/stock-en.png" alt="Stock list in Krishi Kitab with batch and expiry" width="640" height="1210" loading="lazy" />
+            <figcaption>Stock by batch and expiry</figcaption>
+          </figure>
+        </div>
+        <p class="sk-caption">Screens show sample data.</p>
+      </div>
+    </section>
+
+    <section class="section bg-surface-alt">
+      <div class="container-wide">
+        <span class="label label-mark">What it does</span>
+        <ol class="sk-features" role="list">
+          {features.map((f) => (
+            <li class="reveal">
+              <span class="numeral sk-num">{f.num}</span>
+              <h2>{f.title}</h2>
+              <p>{f.desc}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container-wide">
+        <span class="label label-mark">How it treats your records</span>
+        <ul class="sk-promises" role="list">
+          {promises.map((p) => (
+            <li class="reveal">
+              <h3>{p.title}</h3>
+              <p>{p.desc}</p>
+            </li>
+          ))}
+        </ul>
+        <div class="sk-cta reveal">
+          <h2>Have a shop you would like to try it in?</h2>
+          <a href="mailto:hello@wearesnx.studio?subject=Krishi%20Kitab" class="btn-primary">hello@wearesnx.studio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .page-hero {
+    padding-top: calc(78px + clamp(4rem, 8vw, 7rem));
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  .page-h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(3rem, 9vw, 8rem);
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+    margin-top: 1.5rem;
+  }
+  .page-h1 .accent { color: var(--accent); }
+
+  .sk-icon {
+    display: block;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 1.75rem;
+    border-radius: 16px;
+  }
+  .sk-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .sk-link {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .sk-link:hover { color: var(--ink); }
+
+  .stats-strip {
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .stats-strip-inner {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    padding: 0;
+  }
+  .stat {
+    padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.25rem, 2vw, 2rem);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .stat-num .plus { color: var(--accent); }
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  .sk-shots-section { padding: clamp(4rem, 8vw, 7rem) 0; }
+  .sk-shots {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 300px));
+    justify-content: center;
+    gap: clamp(1.25rem, 4vw, 3.5rem);
+  }
+  .sk-shots figure { margin: 0; }
+  .sk-shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 28px;
+    border: 1px solid var(--border-strong);
+  }
+  .sk-shots figcaption,
+  .sk-caption {
+    margin-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.45;
+    color: var(--muted);
+    text-align: center;
+  }
+  .sk-caption { margin-top: 2.5rem; }
+
+  .sk-features,
+  .sk-promises {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 clamp(1.5rem, 3vw, 3rem);
+    margin: 2.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sk-features li,
+  .sk-promises li {
+    padding: 1.75rem 0 2.25rem;
+    border-top: 1px solid var(--border-strong);
+  }
+  .sk-num { color: var(--accent); font-size: 0.9rem; }
+  .sk-features h2,
+  .sk-promises h3 {
+    margin: 0.6rem 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.35rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .sk-promises h3 { margin-top: 0; }
+  .sk-features p,
+  .sk-promises p {
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+
+  .sk-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--ink);
+  }
+  .sk-cta h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    max-width: 16ch;
+  }
+
+  @media (max-width: 860px) {
+    .stats-strip-inner { grid-template-columns: 1fr 1fr; }
+    .stat:nth-child(2n) { border-right: none; }
+    .stat:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+    .sk-shots {
+      grid-template-columns: repeat(3, min(72vw, 280px));
+      justify-content: start;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      margin: 0 calc(-1 * clamp(1.25rem, 4vw, 3rem));
+      padding: 0 clamp(1.25rem, 4vw, 3rem) 1.5rem;
+    }
+    .sk-shots figure { scroll-snap-align: center; }
+    .sk-features,
+    .sk-promises { grid-template-columns: 1fr; }
+  }
+</style>

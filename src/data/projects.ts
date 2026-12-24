@@ -25,6 +25,13 @@ export const products = [
     shots: ['/sitekitab/home-420.webp', '/sitekitab/site-420.webp'],
   },
   {
+    name: 'Krishi Kitab',
+    kind: 'Android · Hindi & English',
+    status: 'In testing',
+    summary: 'Farmer udhaar, stock by batch and expiry, and bills for fertiliser, seed and pesticide shops. Works offline.',
+    link: '/products/krishikitab',
+  },
+  {
     name: 'TiffinKit',
     kind: 'Web app',
     status: 'Pilot',
@@ -48,19 +55,20 @@ export const products = [
     external: true,
   },
   {
-    name: 'fitdash',
-    kind: 'Android',
-    status: 'On Google Play',
-    summary: 'A calm Health Connect dashboard. No account, no cloud.',
-    link: links.fitdash,
-    external: true,
-  },
-  {
     name: 'Teamsly',
     kind: 'Desktop & web · MCP',
     status: 'Open source',
     summary: 'A keyboard-first Microsoft Teams client with AI thread summaries and an MCP server for Claude and Cursor.',
     link: links.teamsly,
+    external: true,
+    size: 'wide',
+  },
+  {
+    name: 'fitdash',
+    kind: 'Android',
+    status: 'On Google Play',
+    summary: 'A calm Health Connect dashboard. No account, no cloud.',
+    link: links.fitdash,
     external: true,
   },
   {
@@ -77,6 +85,7 @@ export const products = [
     status: 'In development',
     summary: 'A family health-records vault: snap a prescription or lab report, check what was read, and follow results over time.',
     link: 'mailto:hello@wearesnx.studio?subject=HealthVault',
+    size: 'wide',
   },
   {
     name: 'GrowTrack',
@@ -84,6 +93,7 @@ export const products = [
     status: 'In development',
     summary: 'Plant care for a shared home garden: watering and repotting reminders for everyone who looks after the plants.',
     link: 'mailto:hello@wearesnx.studio?subject=GrowTrack',
+    size: 'wide',
   },
 ];
 

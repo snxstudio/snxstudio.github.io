@@ -1,0 +1,123 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Nav from '../../../components/Nav.astro';
+import Footer from '../../../components/Footer.astro';
+---
+
+<Layout
+  title="Krishi Kitab privacy policy | SNX Studio"
+  description="What the Krishi Kitab app stores, where it is kept, who can see it and how to delete it."
+  keywords="Krishi Kitab privacy policy"
+>
+  <Nav />
+  <main>
+    <section class="page-hero">
+      <div class="container-narrow">
+        <span class="label label-mark">Krishi Kitab</span>
+        <h1 class="page-h1">Privacy policy</h1>
+        <p class="lede" style="margin-top: 1.5rem;">
+          Krishi Kitab is an Android app made by SNX Studio for fertiliser, seed and pesticide shops to keep
+          their accounts. Your records stay on your phone. The app does not send them to us.
+        </p>
+        <p class="pp-date">Last updated: 24 December 2026</p>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container-narrow pp">
+        <h2>What the app stores</h2>
+        <ul>
+          <li><strong>Your shop:</strong> shop name, owner name, licence number, town and mobile number, as you type them in.</li>
+          <li><strong>Your records:</strong> purchases, sales, stock, udhaar and payments.</li>
+          <li><strong>Farmers and suppliers:</strong> the names, villages and phone numbers that you enter.</li>
+          <li><strong>Photos:</strong> photos of bills that you attach.</li>
+        </ul>
+
+        <h2>Where it is kept</h2>
+        <ul>
+          <li>Only on your phone. The app has no login and no internet permission, and we have no copy of your records.</li>
+          <li><strong>Backup files</strong> are made only when you ask for one, and saved where you choose. A backup is not locked and holds farmers' names, phone numbers and udhaar, so keep it safe.</li>
+        </ul>
+
+        <h2>When something leaves your phone</h2>
+        <ul>
+          <li>When you send a bill, a khata, a list or a reminder, your phone opens WhatsApp or the app you pick, and you send it yourself.</li>
+          <li>We do not sell or share your data. The app has no advertising and no usage tracking.</li>
+          <li>If you ask us to help with a backup file, we use it only for that and delete it afterwards.</li>
+        </ul>
+
+        <h2>The computer page</h2>
+        <p>
+          The page at <a href="/krishikitab/portal/?l=en">wearesnx.studio/krishikitab/portal</a> opens a backup file
+          inside your own browser. The file is not uploaded, and it is gone when you close the page.
+        </p>
+
+        <h2>What the app can reach on your phone</h2>
+        <ul>
+          <li><strong>Contacts:</strong> the app does not read your address book. Your phone's own picker opens and the app receives only the one contact you tap.</li>
+          <li><strong>Camera and gallery:</strong> used only when you attach a photo.</li>
+        </ul>
+
+        <h2 id="delete">Deleting your data</h2>
+        <ul>
+          <li>Uninstalling the app, or clearing its storage in the phone's settings, removes all records from the phone. This cannot be undone without a backup.</li>
+          <li>Backup files and PDFs saved outside the app are yours to delete.</li>
+        </ul>
+
+        <h2>Other people's details</h2>
+        <p>
+          You decide whose names and phone numbers you enter. Please enter them only for people your shop deals with.
+        </p>
+
+        <h2>Children</h2>
+        <p>Krishi Kitab is a work tool and is not meant for anyone under 18.</p>
+
+        <h2>Changes and contact</h2>
+        <p>
+          If this policy changes, the new version will be on this page with a new date. For any question,
+          write to <a href="mailto:hello@wearesnx.studio?subject=Krishi%20Kitab">hello@wearesnx.studio</a>.
+        </p>
+        <p><a href="/products/krishikitab">Back to Krishi Kitab</a></p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .page-hero {
+    padding-top: calc(78px + clamp(3rem, 6vw, 5rem));
+    padding-bottom: clamp(1rem, 3vw, 2rem);
+  }
+  .page-h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin-top: 1.5rem;
+  }
+  .pp-date {
+    margin-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .pp h2 {
+    margin: 2.75rem 0 1rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+  .pp h2:first-child { margin-top: 0; }
+  .pp ul { padding-left: 1.2rem; list-style: disc; }
+  .pp li,
+  .pp p {
+    margin-bottom: 0.8rem;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+  .pp strong { color: var(--ink); font-weight: 600; }
+  .pp a { color: var(--accent); }
+</style>
