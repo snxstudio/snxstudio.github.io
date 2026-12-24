@@ -69,6 +69,8 @@ const promises = [
       </div>
     </section>
 
+    <img class="sk-photo" src="/tiffinkit/kitchen.jpg" alt="Rows of packed steel tiffins on a kitchen counter, ready for delivery" width="1536" height="760" />
+
     <section class="stats-strip">
       <div class="container-wide stats-strip-inner">
         <div class="stat">
@@ -94,16 +96,16 @@ const promises = [
       <div class="container-wide">
         <div class="sk-shots">
           <figure class="reveal">
-            <img src="/tiffinkit/storefront.png" alt="A mess storefront in TiffinKit showing meal plans and prices" width="600" height="1200" loading="lazy" />
+            <img src="/tiffinkit/sheet.png" alt="Today's delivery sheet in TiffinKit: 21 tiffins to cook, grouped by plan, then each customer's address with a call button" width="780" height="1560" loading="lazy" />
+            <figcaption>Today's sheet for the kitchen and delivery</figcaption>
+          </figure>
+          <figure class="reveal">
+            <img src="/tiffinkit/calendar.png" alt="A customer's meal calendar in TiffinKit with 17 meals left, delivered days in green and skipped days in red" width="780" height="1560" loading="lazy" />
+            <figcaption>Customers see their meals and skip days</figcaption>
+          </figure>
+          <figure class="reveal">
+            <img src="/tiffinkit/storefront.png" alt="A mess storefront in TiffinKit showing meal plans and prices" width="780" height="1560" loading="lazy" />
             <figcaption>Your storefront: plans, menu, requests</figcaption>
-          </figure>
-          <figure class="reveal">
-            <img src="/tiffinkit/dashboard.png" alt="The TiffinKit owner dashboard with today's deliveries and low-credit count" width="600" height="1200" loading="lazy" />
-            <figcaption>Today at a glance</figcaption>
-          </figure>
-          <figure class="reveal">
-            <img src="/tiffinkit/sheet.png" alt="The TiffinKit daily delivery sheet with kitchen prep counts" width="600" height="1200" loading="lazy" />
-            <figcaption>The delivery sheet and prep count</figcaption>
           </figure>
         </div>
         <p class="sk-caption">Screens show sample data.</p>
@@ -185,6 +187,14 @@ const promises = [
     text-underline-offset: 4px;
   }
   .sk-link:hover { color: var(--ink); }
+
+  .sk-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 70vh;
+    object-fit: cover;
+  }
 
   .stats-strip {
     border-top: 1px solid var(--ink);
