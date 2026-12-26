@@ -39,7 +39,7 @@ export const products = [
     link: '/products/tiffinkit',
   },
   {
-    name: 'SchoolDesk',
+    name: 'SchoolKitab',
     kind: 'Web & Android',
     status: 'Pilot',
     summary: 'Fees, receipts, attendance, exams and notices for small private schools, with an app for parents.',
