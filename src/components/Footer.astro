@@ -7,7 +7,6 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <!-- Capability rail -->
   <div class="footer-rail" aria-hidden="true">
-    <span class="footer-rail-item">Bengaluru · IST</span>
     <span class="footer-rail-item">AI-native builds</span>
     <span class="footer-rail-item">Senior engineering</span>
     <span class="footer-rail-item">UX teardowns welcome</span>
@@ -25,7 +24,7 @@ const year = new Date().getFullYear();
         <div class="footer-clock" aria-live="off">
           <span class="footer-clock-label">Studio time</span>
           <span class="footer-clock-time" id="footer-clock">— : —</span>
-          <span class="footer-clock-loc">Bengaluru · IST</span>
+          <span class="footer-clock-loc">IST</span>
         </div>
       </div>
 
@@ -71,10 +70,7 @@ const year = new Date().getFullYear();
 
     <!-- Bottom bar -->
     <div class="footer-bottom">
-      <p class="footer-copy">
-        <span>© {year} SNX Studio.</span>
-        <span class="footer-copy-rule">Made between Bengaluru and the next deploy.</span>
-      </p>
+      <p class="footer-copy">© {year} SNX Studio.</p>
       <div class="footer-legal">
         <a href="/about" class="footer-legal-link">Studio note</a>
         <span aria-hidden="true">·</span>
@@ -211,18 +207,6 @@ const year = new Date().getFullYear();
     font-size: 0.7rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--muted);
-    display: inline-flex;
-    gap: 0.625rem;
-    align-items: baseline;
-    flex-wrap: wrap;
-  }
-  .footer-copy-rule {
-    font-family: var(--font-sans);
-    font-style: normal;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-size: 0.7rem;
     color: var(--muted);
   }
   .footer-legal {
