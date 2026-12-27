@@ -32,7 +32,7 @@ const num = String(index + 1).padStart(2, '0');
     <p class="note-card-desc">{description}</p>
 
     <span class="note-card-read">
-      Read the note
+      {category === 'Case study' ? 'Read the case study' : 'Read the note'}
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
         <line x1="7" y1="17" x2="17" y2="7"/>
         <polyline points="7,7 17,7 17,17"/>

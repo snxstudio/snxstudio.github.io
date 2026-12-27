@@ -12,25 +12,28 @@ const posts = (await getCollection('blog'))
 
 const featured = posts.find(p => p.data.featured) ?? posts[0];
 const rest = posts.filter(p => p !== featured);
+const groups = [
+  { posts: rest.filter(p => p.data.category === 'Case study') },
+  { heading: 'Field notes', posts: rest.filter(p => p.data.category !== 'Case study') },
+];
 
-const categories = ['All', 'Teardown', 'AI', 'Engineering', 'IoT', 'Design'];
+const categories = ['All', ...new Set(posts.map(p => p.data.category))];
 ---
 
-<Layout title="Field Notes — SNX Studio" description="Theses, teardowns, and field notes from a working AI &amp; technology studio." keywords="SNX field notes, engineering blog, system teardowns, IRCTC Tatkal, AI engineering, software architecture, technical writing">
+<Layout title="Case studies and field notes — SNX Studio" description="Short, plain stories about a school office, a tiffin kitchen and a farm shop, and what we built for each. Technical field notes for engineers below." keywords="SNX Studio case studies, school software, tiffin software, farmer udhaar app, SNX field notes, engineering blog, system teardowns, IRCTC Tatkal, AI engineering, software architecture, technical writing">
   <Nav />
   <main>
     <!-- Hero -->
     <section class="page-hero">
       <div class="container-wide">
-        <span class="label label-mark animate-fade-in-up">Field notes</span>
+        <span class="label label-mark animate-fade-in-up">Case studies</span>
         <h1 class="page-h1 animate-fade-in-up delay-200">
-          Theses, teardowns,<br/>
-          <Outline text="and other opinions" /><br/>
-          you didn't ask for.
+          Everyday problems,<br/>
+          <Outline text="and what we built." />
         </h1>
         <p class="lede animate-fade-in-up delay-400" style="max-width: 660px; margin-top: 1.5rem;">
-          Long-form writing about the systems we admire, the ones we'd redesign, and the ones
-          we wish someone would take a saw to. Slow-published, often uncomfortable.
+          Short stories about our own products: who they are for, what was hard about the day,
+          and what we left out. Our longer notes for engineers are further down.
         </p>
       </div>
     </section>
@@ -68,7 +71,7 @@ const categories = ['All', 'Teardown', 'AI', 'Engineering', 'IoT', 'Design'];
               <h2 class="featured-title">{featured.data.title}</h2>
               <p class="featured-desc serif-italic">{featured.data.description}</p>
               <span class="featured-read">
-                Read the full teardown
+                Read the case study
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="7" y1="17" x2="17" y2="7"/>
                   <polyline points="7,7 17,7 17,17"/>
@@ -83,21 +86,28 @@ const categories = ['All', 'Teardown', 'AI', 'Engineering', 'IoT', 'Design'];
     <!-- Posts list -->
     <section class="section-sm">
       <div class="container-wide">
-        <ol class="posts-list" role="list">
-          {rest.map((post, i) => (
-            <li class="reveal" style={`transition-delay: ${i * 60}ms`} data-post-category={post.data.category.toLowerCase()}>
-              <BlogCard
-                title={post.data.title}
-                description={post.data.description}
-                date={post.data.date}
-                category={post.data.category}
-                slug={post.id}
-                readTime={post.data.readTime}
-                index={i + 1}
-              />
-            </li>
-          ))}
-        </ol>
+        {groups.map((group) => (
+          <div class="posts-group">
+            {group.heading && (
+              <h2 class="posts-head">{group.heading}<br/><Outline text="for engineers." /></h2>
+            )}
+            <ol class="posts-list" role="list">
+              {group.posts.map((post, i) => (
+                <li class="reveal" style={`transition-delay: ${i * 60}ms`} data-post-category={post.data.category.toLowerCase()}>
+                  <BlogCard
+                    title={post.data.title}
+                    description={post.data.description}
+                    date={post.data.date}
+                    category={post.data.category}
+                    slug={post.id}
+                    readTime={post.data.readTime}
+                    index={rest.indexOf(post) + 1}
+                  />
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
       </div>
     </section>
   </main>
@@ -217,6 +227,7 @@ const categories = ['All', 'Teardown', 'AI', 'Engineering', 'IoT', 'Design'];
   .featured-read svg { transition: transform 0.3s ease; }
   .featured:hover .featured-read svg { transform: translate(3px, -3px); }
 
+  .posts-head { margin: clamp(4rem, 8vw, 7rem) 0 clamp(1.5rem, 3vw, 2.5rem); }
   .posts-list {
     list-style: none;
     margin: 0;
@@ -242,6 +253,10 @@ const categories = ['All', 'Teardown', 'AI', 'Engineering', 'IoT', 'Design'];
         } else {
           post.style.display = 'none';
         }
+      });
+
+      document.querySelectorAll<HTMLElement>('.posts-group').forEach(group => {
+        group.hidden = ![...group.querySelectorAll<HTMLElement>('[data-post-category]')].some(post => post.style.display !== 'none');
       });
     });
   });

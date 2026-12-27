@@ -11,7 +11,7 @@ export function GET() {
 - Services: https://wearesnx.studio/services
 - Work: https://wearesnx.studio/work
 - Open source: https://wearesnx.studio/opensource
-- Blog: https://wearesnx.studio/blog
+- Case studies and field notes: https://wearesnx.studio/blog
 - Products: https://wearesnx.studio/products
 - Contact: https://wearesnx.studio/contact
 

@@ -7,7 +7,7 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.string(),
-    category: z.enum(['Engineering', 'Design', 'AI', 'IoT', 'Teardown', 'Field Note']),
+    category: z.enum(['Case study', 'Engineering', 'Design', 'AI', 'IoT', 'Teardown', 'Field Note']),
     readTime: z.string().optional(),
     featured: z.boolean().optional().default(false),
     draft: z.boolean().optional().default(false),
