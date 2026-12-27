@@ -10,7 +10,7 @@ export const links = {
   mcpElements: 'https://github.com/mcp-elements/ui',
   promptbucket: 'https://github.com/promptbucket/cli',
   fitdash: 'https://play.google.com/store/apps/details?id=app.fitdash',
-  schooldesk: 'https://schooldesk.wearesnx.studio/',
+  schoolkitab: 'https://schoolkitab.wearesnx.studio/',
   specwise: 'https://specwise.wearesnx.studio/',
 };
 
@@ -43,7 +43,7 @@ export const products = [
     kind: 'Web & Android',
     status: 'Pilot',
     summary: 'Fees, receipts, attendance, exams and notices for small private schools, with an app for parents.',
-    link: links.schooldesk,
+    link: links.schoolkitab,
     external: true,
   },
   {
