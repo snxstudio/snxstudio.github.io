@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://wearesnx.studio',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/people-at-snx') })],
   redirects: {
     '/sitekitab': '/products/sitekitab',
     '/sitekitab/privacy': '/products/sitekitab/privacy',
