@@ -12,6 +12,7 @@ export default defineConfig({
     '/tiffinkit': '/products/tiffinkit',
     '/krishikitab': 'https://krishikitab.vercel.app/',
     '/krishikitab/portal': 'https://krishikitab.vercel.app/portal/',
+    '/products/krishikitab/privacy': 'https://krishikitab.vercel.app/privacy.html',
     '/blog/building-resilient-data-pipelines': '/blog',
     '/blog/design-systems-that-actually-scale': '/blog',
     '/blog/edge-computing-industrial-iot': '/blog',
