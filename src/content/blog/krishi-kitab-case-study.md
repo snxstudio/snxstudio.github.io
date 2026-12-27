@@ -14,7 +14,7 @@ We built Krishi Kitab for these shops. It is an Android app, in Hindi and Englis
 
 ## The day, by hand
 
-A farmer asks how much he owes. The shopkeeper turns the pages, finds the name and adds it up. Sometimes the account is in last year's notebook.
+A farmer asks how much they owe. The shopkeeper turns the pages, finds the name and adds it up. Sometimes the account is in last year's notebook.
 
 Every sale may be written down, and the total udhaar can still be hard to tell. To ask for the money, the shopkeeper has to call, or type each message.
 
@@ -35,7 +35,7 @@ Stock is kept by batch and expiry date. Whatever expires in the next 90 days is 
 
 *These screens show sample data.*
 
-When a farmer asks for his balance, the shopkeeper taps the name and the account opens. The full account can be sent to him or printed.
+When a farmer asks for their balance, the shopkeeper taps the name and the account opens. The full account can be sent to them or printed.
 
 A reminder goes from the shop's own WhatsApp, and only when the shopkeeper sends it. For collection day, there is one list to carry, village by village, of who owes how much.
 

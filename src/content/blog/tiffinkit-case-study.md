@@ -39,12 +39,8 @@ The delivery person gets a separate link with the day's addresses, notes and a b
 
 Customers who are running low appear on their own list, each with a reminder ready to send on WhatsApp.
 
-## What we learned
+## What we left out
 
-We had built each part, and each part looked fine. Then we checked it the way a new owner would use it. A newly added customer never reached the delivery list. A request sent from the customer link was saved, but the owner could not see it.
-
-We fixed both. We also started testing the whole path in order, from a new request to the delivery list, and not only one screen at a time.
-
-One thing is still left out. TiffinKit does not collect money for the owner. It keeps a clear record of what was paid.
+TiffinKit does not collect money for the owner. It keeps a clear record of what was paid.
 
 [See TiffinKit](/products/tiffinkit)
