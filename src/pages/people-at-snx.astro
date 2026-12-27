@@ -1,4 +1,5 @@
 ---
+import Outline from '../components/Outline.astro';
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
@@ -21,7 +22,7 @@ const people = [
         <span class="label label-mark animate-fade-in-up">You found us</span>
         <h1 class="page-h1 animate-fade-in-up delay-200">
           The people.<br/>
-          <span class="serif-italic accent">Cards on the table.</span>
+          <Outline text="Cards on the table." />
         </h1>
         <p class="lede animate-fade-in-up delay-400">
           This page is not in the menu, so make yourself at home.
@@ -140,7 +141,6 @@ const people = [
     letter-spacing: -0.045em;
     margin-top: 1.5rem;
   }
-  .page-h1 .accent { color: var(--accent); }
   .page-hero { position: relative; overflow: clip; }
   .lede { max-width: 620px; margin-top: 1.5rem; }
   .grid-bg {

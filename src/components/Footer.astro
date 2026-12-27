@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import logo from '../assets/snx-studio.svg?raw';
 const year = new Date().getFullYear();
 ---
 
@@ -83,9 +84,7 @@ const year = new Date().getFullYear();
   </div>
 
   <!-- Massive watermark -->
-  <div class="footer-watermark" aria-hidden="true">
-    <span>SN</span><span class="wm-x">X</span>
-  </div>
+  <div class="footer-watermark" aria-hidden="true" set:html={logo} />
 </footer>
 
 <style>
@@ -104,7 +103,7 @@ const year = new Date().getFullYear();
     padding: 0.9rem clamp(1.25rem, 5vw, 4rem);
   }
   .footer-rail-item {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -118,8 +117,8 @@ const year = new Date().getFullYear();
     content: '';
     width: 5px;
     height: 5px;
-    border-radius: 0;
-    background: var(--accent);
+    border-radius: 50%;
+    background: var(--blue);
   }
 
   .footer-inner {
@@ -142,7 +141,7 @@ const year = new Date().getFullYear();
     gap: 1.25rem;
   }
   .footer-tagline {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.8rem;
     line-height: 1.6;
     letter-spacing: 0.04em;
@@ -155,7 +154,7 @@ const year = new Date().getFullYear();
     gap: 0.625rem;
     padding-top: 1rem;
     border-top: 1px solid var(--border);
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -174,7 +173,7 @@ const year = new Date().getFullYear();
     gap: 1rem;
   }
   .footer-heading {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-weight: 500;
     font-size: 0.7rem;
     letter-spacing: 0.12em;
@@ -208,7 +207,7 @@ const year = new Date().getFullYear();
     flex-wrap: wrap;
   }
   .footer-copy {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -219,7 +218,7 @@ const year = new Date().getFullYear();
     flex-wrap: wrap;
   }
   .footer-copy-rule {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-style: normal;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -227,7 +226,7 @@ const year = new Date().getFullYear();
     color: var(--muted);
   }
   .footer-legal {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -241,21 +240,12 @@ const year = new Date().getFullYear();
   /* Watermark */
   .footer-watermark {
     position: absolute;
-    left: 50%;
-    bottom: -3vw;
-    transform: translateX(-50%);
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(10rem, 28vw, 28rem);
-    letter-spacing: -0.06em;
-    line-height: 0.85;
-    color: var(--ink);
-    opacity: 0.05;
-    user-select: none;
+    right: clamp(1.25rem, 4vw, 3rem);
+    bottom: -7vw;
+    width: min(62vw, 56rem);
+    opacity: 0.06;
     pointer-events: none;
-    white-space: nowrap;
   }
-  .wm-x { color: var(--accent); opacity: 1; }
 
   @media (max-width: 880px) {
     .footer-grid {

@@ -1,4 +1,5 @@
 ---
+import Outline from '../Outline.astro';
 import Mark from '../Marks.astro';
 
 const steps = [
@@ -39,7 +40,7 @@ const steps = [
       <span class="label label-mark">How we work</span>
       <h2 class="process-h2">
         Four moves, in
-        <span class="proc-accent">order.</span>
+        <Outline text="order." />
         <br/>
         No theatre.
       </h2>
@@ -90,8 +91,6 @@ const steps = [
     letter-spacing: -0.04em;
     margin-top: 1.25rem;
   }
-  .process-h2 .accent { color: var(--accent); }
-  .proc-accent { color: var(--accent); }
   .step-check { width: 18px; height: 18px; color: var(--accent); }
 
   .process-grid {
@@ -123,14 +122,14 @@ const steps = [
     margin-bottom: 1rem;
   }
   .step-num {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.8rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--muted);
   }
   .step-tick {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-weight: 400;
     color: var(--border-strong);
     font-size: 1rem;
@@ -173,7 +172,7 @@ const steps = [
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;

@@ -1,4 +1,5 @@
 ---
+import Outline from '../Outline.astro';
 import Mark from '../Marks.astro';
 import { links, searouteDownloadsK } from '../../data/projects';
 
@@ -113,8 +114,7 @@ const projects = [
       <span class="label label-mark">Selected work</span>
       <h2 class="work-h2">
         Things that
-        <span class="work-h2-accent">actually</span>
-        shipped<span class="work-h2-dot">.</span>
+        <Outline text="actually shipped." />
       </h2>
       <p class="work-sub">
         A working studio doesn't get the luxury of vapourware. Every project below ran in
@@ -215,8 +215,6 @@ const projects = [
     letter-spacing: -0.04em;
     color: var(--ink);
   }
-  .work-h2-dot { color: var(--accent); }
-  .work-h2-accent { color: var(--accent); }
   .work-sub {
     font-size: clamp(1.125rem, 1.8vw, 1.4rem);
     line-height: 1.5;
@@ -272,7 +270,7 @@ const projects = [
     display: inline-flex;
     align-items: center;
     gap: 0.625rem;
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -280,7 +278,7 @@ const projects = [
   }
   .work-idx {
     color: var(--accent);
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     letter-spacing: 0.06em;
     font-weight: 600;
   }
@@ -290,7 +288,7 @@ const projects = [
     display: inline-flex;
     align-items: baseline;
     gap: 0.5rem;
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -299,7 +297,7 @@ const projects = [
     justify-content: flex-end;
   }
   .work-role {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -384,7 +382,7 @@ const projects = [
     line-height: 1;
   }
   .metric-label {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.65rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -402,7 +400,7 @@ const projects = [
     justify-self: end;
   }
   .work-stack li {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.6875rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;

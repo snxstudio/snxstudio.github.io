@@ -1,0 +1,6 @@
+---
+const { text } = Astro.props;
+const mark = text.includes('i') ? /(i)/ : /(\.$)/;
+---
+
+<span class="outlined">{text.split(mark).map((part: string) => part === 'i' ? <span class="dot-i">i</span> : part === '.' ? <span class="dot-stop">.</span> : part)}</span>

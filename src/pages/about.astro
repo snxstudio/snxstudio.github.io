@@ -1,4 +1,5 @@
 ---
+import Outline from '../components/Outline.astro';
 import Layout from '../layouts/Layout.astro';
 import { searouteDownloadsK } from '../data/projects';
 import Nav from '../components/Nav.astro';
@@ -42,15 +43,15 @@ const principles = [
         <span class="label label-mark animate-fade-in-up">Studio note</span>
         <h1 class="page-h1 animate-fade-in-up delay-200">
           A small studio.<br/>
-          <span class="serif-italic accent">Built like a workshop.</span>
+          <Outline text="Built like a workshop." />
         </h1>
         <p class="lede animate-fade-in-up delay-400" style="max-width: 620px; margin-top: 1.5rem;">
-          SNX is a senior-led AI &amp; technology partner. The same people scope, design,
+          SNX Studio is a senior-led AI &amp; technology partner. The same people scope, design,
           architect, build, and stay on call after launch. The work is small because the
           quality bar is non-negotiable.
         </p>
         <p class="lede animate-fade-in-up delay-400" style="max-width: 620px; margin-top: 1rem;">
-          SNX is deliberately small. Today that means one senior engineer, with specialists
+          SNX Studio is deliberately small: three people, with specialists
           brought in by name when a project needs them. It is led by Mayur Rawte, who has spent
           more than ten years building and running production software. The studio is where
           the tooling built along the way gets open-sourced.
@@ -87,7 +88,7 @@ const principles = [
           <aside class="x-side">
             <span class="label label-mark">The mark</span>
             <h2 class="x-h2">
-              Why <span class="x-letter">X</span>
+              Why <span class="outlined">X</span>
             </h2>
             <p class="x-sub serif-italic">
               The X stands for the place where three things meet —
@@ -133,7 +134,7 @@ const principles = [
           <span class="label label-mark">Operating principles</span>
           <h2 class="principles-h2">
             Five small commitments<br/>
-            <span class="serif-italic accent">we will not negotiate.</span>
+            <Outline text="we will not negotiate." />
           </h2>
         </header>
 
@@ -190,7 +191,6 @@ const principles = [
     letter-spacing: -0.045em;
     margin-top: 1.5rem;
   }
-  .page-h1 .accent { color: var(--accent); }
 
   /* Stats strip */
   .stats-strip {
@@ -219,7 +219,7 @@ const principles = [
   }
   .stat-num .plus { color: var(--accent); font-size: 0.5em; vertical-align: super; }
   .stat-label {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -241,7 +241,6 @@ const principles = [
     font-size: clamp(3rem, 7vw, 6rem);
     letter-spacing: -0.04em;
   }
-  .x-letter { color: var(--accent); }
   .x-sub {
     color: var(--ink-2);
     font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
@@ -293,7 +292,6 @@ const principles = [
     line-height: 0.98;
     letter-spacing: -0.04em;
   }
-  .principles-h2 .accent { color: var(--accent); }
   .principles-list {
     list-style: none;
     margin: 0;

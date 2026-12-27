@@ -67,20 +67,15 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
   <meta name="keywords" content={keywords} />
   <meta name="author" content="SNX Studio" />
   <meta name="robots" content={robotsContent} />
-  <meta name="theme-color" content="#050506" />
+  <meta name="theme-color" content="#0A0A0B" />
   <meta name="generator" content={Astro.generator} />
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
   <!-- Preload fonts -->
-  <link rel="preload" href="/fonts/Syne-Bold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/SpaceGrotesk-700.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/PlusJakartaSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
-
-  <!-- Editorial italic + monospace from Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" />
 
   <!-- OG Tags -->
   <meta property="og:title" content={title} />

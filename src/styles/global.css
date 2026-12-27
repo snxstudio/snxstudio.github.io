@@ -4,20 +4,6 @@
    FONT FACES — local woff2 (display + sans)
    ───────────────────────────────────────────── */
 @font-face {
-  font-family: 'Syne';
-  src: url('/fonts/Syne-SemiBold.woff2') format('woff2');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Syne';
-  src: url('/fonts/Syne-Bold.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
   font-family: 'Plus Jakarta Sans';
   src: url('/fonts/PlusJakartaSans-Regular.woff2') format('woff2');
   font-weight: 400;
@@ -50,41 +36,40 @@
    DESIGN TOKENS
    ───────────────────────────────────────────── */
 @theme {
-  /* Space Grotesk = headings (sharp/technical); Syne reserved for the SNX wordmark */
   --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --font-wordmark: 'Syne', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 /* ── All-black tankr-style canvas (single mode) ── */
 :root,
 .dark {
-  --bg: #050506;          /* page background — matches hero */
-  --bg-alt: #111114;      /* raised panels / row hover */
-  --bg-deep: #000000;
+  --bg: #0A0A0B;
+  --bg-alt: #141417;      /* raised panels / row hover */
+  --bg-deep: #0A0A0B;
   --ink: #F4F5F7;
   --ink-2: #9097A0;       /* secondary text */
   --muted: #868D96;       /* mono labels / captions — ~4.7:1 on --bg for WCAG AA */
   --border: #1E2024;      /* hairline dividers */
   --border-strong: #2C2F35;
 
-  --accent: #5B86FF;      /* electric blue */
-  --accent-deep: #87A5FF;
-  --accent-tint: #16203B;
-  --accent-soft: rgba(91, 134, 255, 0.14);
+  --blue: #2B4DFF;        /* the dot, buttons: never small text on black */
+  --accent: #6F8CFF;      /* small text and lines on black */
+  --accent-deep: #9DB0FF;
+  --accent-tint: #161D42;
+  --accent-soft: rgba(111, 140, 255, 0.14);
 
   /* dotted-grid dot colour (shared by sections) */
   --dot: rgba(255, 255, 255, 0.06);
 
   /* legacy aliases — remapped to the dark system */
-  --pen: #5B86FF;
-  --pen-soft: rgba(91, 134, 255, 0.18);
-  --highlight: #16203B;
-  --highlight-soft: rgba(91, 134, 255, 0.16);
+  --pen: #6F8CFF;
+  --pen-soft: rgba(111, 140, 255, 0.18);
+  --highlight: #161D42;
+  --highlight-soft: rgba(111, 140, 255, 0.16);
   --moss: #C2C6CC;
-  --tape: #111114;
+  --tape: #141417;
   --tape-edge: #2C2F35;
   --aged-1: #2C2F35;
   --aged-2: #C2C6CC;
@@ -128,6 +113,13 @@ h1 { font-size: clamp(3.25rem, 9vw, 8.5rem); }
 h2 { font-size: clamp(2.25rem, 5.5vw, 4.5rem); }
 h3 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); letter-spacing: -0.025em; }
 
+/* Second line of a heading: outlined, with blue dots over its own i-dots or full stop */
+.outlined { color: transparent; -webkit-text-stroke: max(1px, 0.013em) var(--ink); letter-spacing: -0.02em; }
+.dot-i, .dot-stop { position: relative; }
+.dot-i::after, .dot-stop::after { content: ''; position: absolute; border-radius: 50%; background: var(--blue); }
+.dot-i::after { top: 0.26em; left: 0.043em; width: 0.18em; height: 0.18em; }
+.dot-stop::after { top: 0.798em; left: 0.044em; width: 0.21em; height: 0.21em; }
+
 /* Emphasis phrase — clean display, accent-toned (was editorial serif) */
 .serif-italic {
   font-family: var(--font-display);
@@ -145,7 +137,7 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); letter-spacing: -0.025em; }
 }
 
 .label {
-  font-family: var(--font-mono), var(--font-sans);
+  font-family: var(--font-sans);
   font-weight: 500;
   font-size: 0.75rem;
   letter-spacing: 0.14em;
@@ -164,12 +156,12 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); letter-spacing: -0.025em; }
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--blue);
   flex-shrink: 0;
 }
 
 .eyebrow {
-  font-family: var(--font-mono), var(--font-sans);
+  font-family: var(--font-sans);
   font-weight: 500;
   font-size: 0.6875rem;
   letter-spacing: 0.18em;
@@ -235,8 +227,8 @@ a {
   cursor: pointer;
 }
 .btn-primary:hover {
-  background-color: var(--accent);
-  border-color: var(--accent);
+  background-color: var(--blue);
+  border-color: var(--blue);
   color: #fff;
 }
 .btn-primary svg { transition: transform 0.3s ease; }
@@ -274,7 +266,7 @@ a {
   background: color-mix(in srgb, var(--ink) 4%, transparent);
   border: 1px solid var(--border);
   border-radius: 999px;
-  font-family: var(--font-mono), var(--font-sans);
+  font-family: var(--font-sans);
   font-size: 0.7rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -315,7 +307,7 @@ a {
   align-items: center;
   gap: 0.4rem;
   padding: 0.4rem 0.7rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-weight: 500;
   font-size: 0.6875rem;
   letter-spacing: 0.14em;
@@ -335,7 +327,7 @@ a {
 .tape {
   display: inline-block;
   padding: 0.4rem 0.85rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-weight: 500;
   font-size: 0.7rem;
   letter-spacing: 0.12em;
@@ -497,7 +489,7 @@ a {
    SELECTION + SCROLLBAR
    ───────────────────────────────────────────── */
 ::selection {
-  background-color: var(--accent);
+  background-color: var(--blue);
   color: #fff;
 }
 
@@ -613,7 +605,7 @@ a {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--blue);
   flex-shrink: 0;
   margin: 0 0.5rem;
 }

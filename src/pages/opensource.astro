@@ -1,4 +1,5 @@
 ---
+import Outline from '../components/Outline.astro';
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
@@ -123,7 +124,7 @@ const utilities = [
         <span class="label label-mark animate-fade-in-up">Open source</span>
         <h1 class="page-h1 animate-fade-in-up delay-200">
           Built in the<br/>
-          <span class="accent">open.</span>
+          <Outline text="open." />
         </h1>
         <p class="lede animate-fade-in-up delay-400" style="max-width: 660px; margin-top: 1.5rem;">
           Closed studios drift. Working in public is the cheapest accountability there is —
@@ -213,7 +214,7 @@ const utilities = [
       <div class="container-wide oss-cta-row">
         <div>
           <h2 class="oss-cta-h2">
-            Find us on <span class="serif-italic accent">GitHub</span>.
+            Find us on <Outline text="GitHub" />.
           </h2>
           <p class="oss-cta-sub">
             Star the things you use, file the issues you find, send the pull requests we deserved.
@@ -247,7 +248,6 @@ const utilities = [
     letter-spacing: -0.045em;
     margin-top: 1.5rem;
   }
-  .page-h1 .accent { color: var(--accent); }
 
   .oss-section { padding-bottom: clamp(4rem, 8vw, 7rem); }
   .oss-list {
@@ -272,7 +272,7 @@ const utilities = [
     align-items: baseline;
     gap: 1rem;
     margin-bottom: 1rem;
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -313,7 +313,7 @@ const utilities = [
     flex-wrap: wrap;
     padding-top: 1rem;
     border-top: 1px solid var(--border);
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -373,7 +373,6 @@ const utilities = [
     letter-spacing: -0.04em;
     line-height: 1;
   }
-  .oss-cta-h2 .accent { color: var(--accent); }
   .oss-cta-sub {
     font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
     color: var(--ink-2);
@@ -402,9 +401,9 @@ const utilities = [
     color: var(--ink-2);
   }
   .oss-more-list a:hover .oss-more-name { color: var(--accent); }
-  .oss-more-name { font-family: var(--font-mono); font-size: 0.9rem; color: var(--ink); }
+  .oss-more-name { font-family: var(--font-sans); font-size: 0.9rem; color: var(--ink); }
   .oss-more-where {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;

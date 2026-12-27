@@ -1,4 +1,5 @@
 ---
+import Outline from '../Outline.astro';
 import { products } from '../../data/projects';
 ---
 
@@ -6,7 +7,7 @@ import { products } from '../../data/projects';
   <div class="container-wide">
     <header class="products-header reveal">
       <span class="label label-mark">Our products</span>
-      <h2 class="products-h2">Software we build <span class="products-h2-accent">and run ourselves.</span></h2>
+      <h2 class="products-h2">Software we build <Outline text="and run ourselves." /></h2>
     </header>
 
     <div class="bento">
@@ -56,7 +57,6 @@ import { products } from '../../data/projects';
     font-size: clamp(2.25rem, 5vw, 4rem);
     max-width: 16ch;
   }
-  .products-h2-accent { color: var(--ink-2); }
 
   .bento {
     display: grid;

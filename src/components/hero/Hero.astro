@@ -1,6 +1,7 @@
 ---
-// Hero — tankr.design-inspired: black canvas, dotted grid, full-bleed
-// wordmark, edge-justified caption rule. Electric-blue is the only accent.
+import logo from '../../assets/snx-studio.svg?raw';
+
+const [snx, studio] = [...logo.matchAll(/ d="([^"]+)"/g)].map((match) => match[1]);
 const capabilities = [
   'AI Native',
   'Industrial IoT',
@@ -13,17 +14,22 @@ const capabilities = [
 
 <section class="hero" id="hero">
   <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="hero-grid-bg hero-glow" aria-hidden="true"></div>
+  <div class="hero-grid-bg hero-ripple" aria-hidden="true"></div>
 
   <div class="hero-inner">
     <!-- Top meta row -->
     <div class="hero-top animate-fade-in delay-100">
-      <span class="hero-top-mark">SNX&#8201;/&#8201;STUDIO</span>
+      <span class="hero-top-mark">Bengaluru, India</span>
       <span class="hero-top-tag">AI-native technology &amp; design</span>
     </div>
 
-    <!-- Full-bleed wordmark -->
-    <h1 class="hero-word animate-fade-in-up delay-200">
-      SNX<span class="hero-word-dot">.</span>
+    <h1 class="hero-word">
+      <svg viewBox="28 -720 2467.8 1393" role="img" aria-label="SNX Studio">
+        {snx.match(/M[^M]+/g)!.map((d) => <path class="hero-letter" d={d} />)}
+        <path class="hero-studio" d={studio} />
+        <circle cx="1936" cy="59.5" r="98" />
+      </svg>
     </h1>
 
     <!-- Signature caption rule -->
@@ -55,15 +61,64 @@ const capabilities = [
   </ul>
 </section>
 
+<script>
+  const svg = document.querySelector<SVGSVGElement>('.hero-word svg')!;
+  const dot = svg.querySelector('circle')!;
+  const ripple = document.querySelector<HTMLElement>('.hero-ripple')!;
+  const home = { x: 1936, y: 59.5 };
+
+  // The dot falls in, hops over S, N and X, then lands as the full stop and the dot of the i.
+  function bounce() {
+    svg.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
+    const letters = [...svg.querySelectorAll<SVGPathElement>('.hero-letter')].map((el) => {
+      const box = el.getBBox();
+      return { el, x: box.x + box.width / 2, y: box.y - 98 };
+    });
+    const frames: { at: number; transform: string }[] = [];
+    let from = { x: -300, y: -1900 }, at = 0, landed = 0;
+    [...letters, home, home, home].forEach((to, n) => {
+      const rise = [450, 450, 450, 450, 160, 40][n];
+      const peak = Math.min(from.y, to.y) - rise, up = Math.sqrt(from.y - peak), down = Math.sqrt(to.y - peak);
+      const time = (up + down) * 5.85;
+      for (let step = n ? 1 : 0; step <= 24; step++) {
+        const u = step / 24, hit = step === 24 ? Math.min(1, rise / 330) : 0;
+        const y = peak + ((up + down) * u - up) ** 2 + 30 * hit;
+        frames.push({ at: at + time * u, transform: `translate(${from.x + (to.x - from.x) * u - home.x}px, ${y - home.y}px) scale(${1 + 0.25 * hit}, ${1 - 0.3 * hit})` });
+      }
+      at += time;
+      if ('el' in to) to.el.animate([{ transform: 'none' }, { transform: 'scale(1.05, .82)', offset: 0.2 }, { transform: 'scale(.97, 1.06)', offset: 0.5 }, { transform: 'none' }], { duration: 480, delay: at, easing: 'ease-out' });
+      if (n === 3) landed = at;
+      from = to;
+    });
+    frames[frames.length - 1].transform = 'none';
+    dot.animate(frames.map(({ at: time, transform }) => ({ transform, offset: Math.min(1, time / at) })), { duration: at });
+
+    const box = svg.getBoundingClientRect(), hero = ripple.getBoundingClientRect(), k = box.width / 2467.8;
+    ripple.style.setProperty('--x', `${box.left - hero.left + (home.x - 28) * k}px`);
+    ripple.style.setProperty('--y', `${box.top - hero.top + (home.y + 720) * k}px`);
+    ripple.animate([{ '--ring': '0px', opacity: 1 }, { '--ring': `${Math.max(900, innerWidth)}px`, opacity: 0 }] as Keyframe[], { duration: 1600, delay: landed, easing: 'cubic-bezier(0.2, 0.6, 0.4, 1)' });
+  }
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) bounce();
+  svg.addEventListener('click', bounce);
+
+  const glow = document.querySelector<HTMLElement>('.hero-glow')!;
+  document.querySelector<HTMLElement>('.hero')!.addEventListener('pointermove', (event) => {
+    const box = glow.getBoundingClientRect();
+    glow.style.setProperty('--x', `${event.clientX - box.left}px`);
+    glow.style.setProperty('--y', `${event.clientY - box.top}px`);
+  });
+</script>
+
 <style>
   /* Hero forces a black canvas regardless of theme, tankr-style */
   .hero {
-    --hero-bg: #050506;
+    --hero-bg: var(--bg);
     --hero-ink: #F4F5F7;
     --hero-ink-2: #9097A0;
     --hero-line: rgba(255, 255, 255, 0.14);
     --hero-dot: rgba(255, 255, 255, 0.07);
-    --hero-accent: #5B86FF;
+    --hero-accent: var(--blue);
 
     position: relative;
     overflow-x: clip;
@@ -103,7 +158,7 @@ const capabilities = [
     display: flex;
     align-items: center;
     gap: 1.25rem;
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -113,24 +168,31 @@ const capabilities = [
   .hero-top-mark { color: var(--hero-ink); }
   .hero-top-tag { flex: 1; text-align: right; }
 
-  /* ── Full-bleed wordmark ── */
-  .hero-word {
-    margin: 0;
-    /* take container width, never expand ancestors — overflowing glyphs
-       are clipped symmetrically so the wordmark bleeds off both edges */
-    width: 100%;
-    min-width: 0;
-    overflow: clip;
-    font-family: var(--font-wordmark);
-    font-weight: 800;
-    font-size: clamp(7rem, 36vw, 28rem);
-    line-height: 0.82;
-    letter-spacing: -0.04em;
-    color: var(--hero-ink);
-    text-align: center;
-    white-space: nowrap;
+  /* ── Logo ── */
+  .hero-word { margin: 0; line-height: 0; }
+  .hero-word svg { width: min(100%, 92svh); overflow: visible; cursor: pointer; }
+  .hero-word path { fill: var(--hero-ink); }
+  .hero-word .hero-studio { fill: none; stroke: var(--hero-ink); stroke-width: 11; }
+  .hero-word circle { fill: var(--blue); }
+  .hero-letter, .hero-word circle { transform-box: fill-box; transform-origin: bottom; }
+  .hero-word circle { transform-origin: center; }
+
+  /* The grid lights up around the cursor */
+  .hero-glow {
+    --hero-dot: rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    mask-image: radial-gradient(circle 220px at var(--x, 50%) var(--y, 50%), #000, transparent);
+    transition: opacity 0.5s;
   }
-  .hero-word-dot { color: var(--hero-accent); }
+  .hero:hover .hero-glow { opacity: 1; }
+
+  /* The grid lights up in a ring when the dot lands */
+  @property --ring { syntax: '<length>'; inherits: false; initial-value: 0px; }
+  .hero-ripple {
+    --hero-dot: rgba(255, 255, 255, 0.6);
+    opacity: 0;
+    mask-image: radial-gradient(circle at var(--x, 50%) var(--y, 50%), transparent calc(var(--ring) - 140px), #000 var(--ring), transparent calc(var(--ring) + 40px));
+  }
 
   /* ── Caption rule ── */
   .hero-caption {
@@ -138,7 +200,7 @@ const capabilities = [
     align-items: center;
     gap: clamp(1rem, 3vw, 2rem);
     margin-top: clamp(1rem, 3vh, 2rem);
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: clamp(0.72rem, 1vw, 0.85rem);
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -184,10 +246,10 @@ const capabilities = [
   /* Local button skins (the global ones assume light bg) */
   .hero .btn-primary {
     background: var(--hero-accent);
-    color: #050506;
+    color: var(--hero-ink);
     border: 1px solid var(--hero-accent);
     padding: 0.7rem 1.25rem;
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.75rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -200,7 +262,7 @@ const capabilities = [
     color: var(--hero-ink);
     border: 1px solid var(--hero-line);
     padding: 0.7rem 1.25rem;
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.75rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -222,7 +284,7 @@ const capabilities = [
     gap: 0.6rem 2.25rem;
   }
   .hero-rail-item {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -235,6 +297,7 @@ const capabilities = [
     content: '';
     width: 5px;
     height: 5px;
+    border-radius: 50%;
     background: var(--hero-accent);
     flex-shrink: 0;
   }
@@ -244,7 +307,6 @@ const capabilities = [
     .hero { min-height: auto; padding-bottom: 0; }
     .hero-top { flex-wrap: wrap; gap: 0.5rem 1rem; }
     .hero-top-tag { flex-basis: 100%; order: 3; text-align: left; }
-    .hero-word { font-size: clamp(4.5rem, 35vw, 12rem); }
     .hero-caption { flex-wrap: wrap; gap: 0.5rem; }
     .hero-caption-rule { flex-basis: 100%; }
     .hero-belt { grid-template-columns: 1fr; align-items: start; }
