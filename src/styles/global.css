@@ -210,50 +210,35 @@ a {
 }
 .link-underline:hover::after { width: 100%; }
 
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.625rem;
-  padding: 1rem 1.5rem 1rem 1.75rem;
-  background-color: var(--ink);
-  color: var(--bg);
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 0.875rem;
-  letter-spacing: 0.01em;
-  border-radius: 8px;
-  border: 1px solid var(--ink);
-  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
-  cursor: pointer;
-}
-.btn-primary:hover {
-  background-color: var(--blue);
-  border-color: var(--blue);
-  color: #fff;
-}
-.btn-primary svg { transition: transform 0.3s ease; }
-.btn-primary:hover svg { transform: translateX(4px); }
-
+.btn-primary,
 .btn-ghost {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.625rem;
-  padding: 1rem 1.5rem 1rem 1.75rem;
-  border: 1px solid var(--border-strong);
-  color: var(--ink);
+  padding: 0.7rem 1.25rem;
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 0.875rem;
-  letter-spacing: 0.01em;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
-  background: transparent;
-  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
   cursor: pointer;
 }
-.btn-ghost:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+.btn-primary {
+  background-color: var(--blue);
+  border-color: var(--blue);
 }
+.btn-primary:hover {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.btn-ghost:hover { border-color: var(--ink); }
+.btn-primary svg { transition: transform 0.3s ease; }
+.btn-primary:hover svg { transform: translateX(4px); }
 
 /* ─────────────────────────────────────────────
    STATUS PILL — "available" indicator
@@ -620,7 +605,6 @@ a {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 2px;
 }
 
 /* ─────────────────────────────────────────────

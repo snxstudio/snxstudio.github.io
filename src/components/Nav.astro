@@ -33,7 +33,7 @@ const links = [
         ))}
       </ul>
 
-      <a href="/contact" class="nav-cta">Start a project</a>
+      <a href="/contact" class="nav-cta btn-primary">Start a project</a>
 
       <button id="mobile-menu-toggle" class="mobile-toggle" aria-label="Open menu" aria-expanded="false" type="button">
         <span class="hamburger"><span></span><span></span><span></span></span>
@@ -53,10 +53,7 @@ const links = [
         </li>
       ))}
       <li>
-        <a href="/contact" class="mobile-link mobile-link-cta">
-          <span class="mobile-link-num">→</span>
-          <span>Start a project</span>
-        </a>
+        <a href="/contact" class="mobile-cta btn-primary">Start a project</a>
       </li>
     </ul>
   </div>
@@ -106,7 +103,7 @@ const links = [
   .nav-links {
     display: flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: clamp(0.25rem, 1.2vw, 1rem);
     list-style: none;
     margin: 0;
     padding: 0;
@@ -118,33 +115,14 @@ const links = [
     align-items: center;
     padding: 0.4rem 0.25rem;
     font-family: var(--font-sans);
-    font-size: 0.72rem;
+    font-size: 0.9375rem;
     font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
     color: var(--ink-2);
     transition: color 0.25s ease;
   }
 
   .nav-link:hover { color: var(--ink); }
   .nav-link.active { color: var(--accent); }
-
-  .nav-cta {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.6rem 1rem;
-    background: var(--blue);
-    color: var(--ink);
-    border: 1px solid var(--blue);
-    border-radius: 0;
-    font-family: var(--font-sans);
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    transition: opacity 0.2s ease;
-  }
-  .nav-cta:hover { opacity: 0.85; }
 
   .mobile-toggle {
     display: none;
@@ -154,7 +132,7 @@ const links = [
     height: 40px;
     background: transparent;
     border: 1px solid var(--border-strong);
-    border-radius: 0;
+    border-radius: 8px;
     cursor: pointer;
     padding: 0;
   }
@@ -209,8 +187,8 @@ const links = [
     letter-spacing: 0.06em;
   }
   .mobile-link.active { color: var(--accent); }
-  .mobile-link.mobile-link-cta { color: var(--accent); border-bottom: none; }
-  .mobile-menu ul li:last-child .mobile-link { border-bottom: none; }
+  .mobile-menu ul li:nth-last-child(2) .mobile-link { border-bottom: none; }
+  .mobile-cta { width: 100%; margin-top: 0.5rem; }
 
 
   @media (max-width: 880px) {

@@ -63,8 +63,8 @@ const schema = {
         <button class="copy" type="button" data-copy="install-cmd" aria-label="Copy install command">Copy</button>
       </div>
       <div class="ctas">
-        <a class="btn primary" href="https://github.com/snxstudio/capacitor-scanner#readme">Read the docs</a>
-        <a class="btn ghost" href="https://www.npmjs.com/package/@snxstudio/capacitor-scanner">View on npm</a>
+        <a class="btn-primary" href="https://github.com/snxstudio/capacitor-scanner#readme">Read the docs</a>
+        <a class="btn-ghost" href="https://www.npmjs.com/package/@snxstudio/capacitor-scanner">View on npm</a>
       </div>
     </div>
     <div aria-hidden="true">
@@ -244,11 +244,8 @@ const schema = {
 
 <style>
 :root { --good: #2ECC71; }
-.cs a { color: var(--accent-deep); }
-.cs a:hover { text-decoration: underline; }
-.cs .btn.primary { color: #fff; }
-.cs .btn.ghost { color: var(--ink); }
-.cs .btn:hover { text-decoration: none; }
+.cs a:not(.btn-primary, .btn-ghost) { color: var(--accent-deep); }
+.cs a:not(.btn-primary, .btn-ghost):hover { text-decoration: underline; }
 
 
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
@@ -274,10 +271,6 @@ button { font: 500 13px var(--font-sans); cursor: pointer; }
 .copy { background: var(--accent-soft); color: var(--accent-deep); border: 1px solid transparent; border-radius: 8px; padding: 7px 12px; }
 .copy:hover { border-color: var(--accent); }
 .ctas { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
-.btn { display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 500; font-size: 15px; }
-.btn.primary { background: var(--blue); color: #fff; }
-.btn.ghost { border: 1px solid var(--border-strong); color: var(--ink); }
-.btn:hover { text-decoration: none; filter: brightness(1.1); }
 
 .phone { width: 300px; height: 600px; margin: 0 auto; border-radius: 44px; border: 10px solid #1a1b1f; background: #2a2b2f; position: relative; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 1px var(--border-strong); }
 .phone .scene { position: absolute; inset: 0; background: linear-gradient(160deg, #3b3c40, #26272b); }

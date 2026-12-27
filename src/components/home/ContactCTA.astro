@@ -1,5 +1,4 @@
 ---
-import Mark from '../Marks.astro';
 import Outline from '../Outline.astro';
 ---
 
@@ -25,13 +24,11 @@ import Outline from '../Outline.astro';
     </p>
 
     <div class="cta-actions reveal">
-      <a href="mailto:hello@wearesnx.studio" class="cta-btn-primary">
+      <a href="mailto:hello@wearesnx.studio" class="btn-primary">
         hello@wearesnx.studio
-        <Mark name="arrow-r" class="cta-arrow" />
       </a>
-      <a href="/contact" class="cta-btn-ghost">
-        <span>Or send a detailed brief</span>
-        <Mark name="arrow-r" class="cta-arrow-small" />
+      <a href="/contact" class="btn-ghost">
+        Or send a detailed brief
       </a>
     </div>
 
@@ -118,43 +115,6 @@ import Outline from '../Outline.astro';
     align-items: center;
     margin-bottom: clamp(3rem, 6vw, 5rem);
   }
-  .cta-btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.625rem;
-    padding: 1rem 1.5rem 1rem 1.75rem;
-    background: var(--blue);
-    color: var(--ink);
-    font-family: var(--font-sans);
-    font-weight: 700;
-    font-size: 0.875rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    border-radius: 0;
-    border: 1px solid var(--blue);
-    transition: opacity 0.2s ease, transform 0.2s ease;
-  }
-  .cta-btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
-  .cta-arrow { width: 32px; height: 14px; }
-
-  .cta-btn-ghost {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.625rem;
-    padding: 1rem 1.5rem;
-    border: 1px solid var(--border-strong);
-    color: var(--ink);
-    font-family: var(--font-sans);
-    font-weight: 500;
-    font-size: 0.875rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    border-radius: 0;
-    background: transparent;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
-  }
-  .cta-btn-ghost:hover { background: var(--bg-alt); border-color: var(--border-strong); }
-  .cta-arrow-small { width: 24px; height: 12px; }
 
   /* Audiences block */
   .cta-audiences {
