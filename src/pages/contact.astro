@@ -1,4 +1,5 @@
 ---
+import Outline from '../components/Outline.astro';
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
@@ -20,7 +21,7 @@ const FORM_ENCTYPE = 'text/plain';
         <span class="label label-mark animate-fade-in-up">Send a real brief</span>
         <h1 class="page-h1 animate-fade-in-up delay-200">
           Tell us what<br/>
-          <span class="serif-italic accent">you're building.</span>
+          <Outline text="you're building." />
         </h1>
         <p class="lede animate-fade-in-up delay-400" style="max-width: 640px; margin-top: 1.5rem;">
           We pick a small number of partnerships each quarter. The more honest you can be in
@@ -139,7 +140,6 @@ const FORM_ENCTYPE = 'text/plain';
     letter-spacing: -0.045em;
     margin-top: 1.5rem;
   }
-  .page-h1 .accent { color: var(--accent); }
 
   .contact-grid {
     display: grid;
@@ -165,7 +165,7 @@ const FORM_ENCTYPE = 'text/plain';
     display: inline-flex;
     align-items: baseline;
     gap: 0.5rem;
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -208,7 +208,7 @@ const FORM_ENCTYPE = 'text/plain';
   .form-pill input { display: none; }
   .form-pill span {
     padding: 0.55rem 0.95rem;
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -237,7 +237,7 @@ const FORM_ENCTYPE = 'text/plain';
   }
   .contact-block { display: flex; flex-direction: column; gap: 0.625rem; }
   .contact-block-title {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-weight: 500;
     font-size: 0.7rem;
     letter-spacing: 0.1em;

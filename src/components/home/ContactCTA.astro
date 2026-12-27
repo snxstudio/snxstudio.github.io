@@ -1,5 +1,6 @@
 ---
 import Mark from '../Marks.astro';
+import Outline from '../Outline.astro';
 ---
 
 <section class="cta section bg-deep" id="contact-cta">
@@ -13,11 +14,9 @@ import Mark from '../Marks.astro';
 
     <h2 class="cta-headline reveal">
       Have something
-      <span class="cta-circled">
-        <span class="cta-accent">non-trivial</span>
-      </span>
+      <Outline text="non-trivial" />
       <br/>
-      to <span class="accent">build?</span>
+      to build?
     </h2>
 
     <p class="cta-lede reveal">
@@ -85,7 +84,7 @@ import Mark from '../Marks.astro';
     flex-wrap: wrap;
   }
   .cta-meta-text {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.875rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -102,13 +101,6 @@ import Mark from '../Marks.astro';
     margin-bottom: 2rem;
     text-wrap: balance;
   }
-  .cta-headline .accent { color: var(--accent); }
-
-  .cta-circled {
-    display: inline-block;
-    padding: 0 0.18em;
-  }
-  .cta-accent { color: var(--accent); }
 
   .cta-lede {
     font-family: var(--font-sans);
@@ -131,15 +123,15 @@ import Mark from '../Marks.astro';
     align-items: center;
     gap: 0.625rem;
     padding: 1rem 1.5rem 1rem 1.75rem;
-    background: var(--accent);
-    color: #050506;
-    font-family: var(--font-mono);
+    background: var(--blue);
+    color: var(--ink);
+    font-family: var(--font-sans);
     font-weight: 700;
     font-size: 0.875rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     border-radius: 0;
-    border: 1px solid var(--accent);
+    border: 1px solid var(--blue);
     transition: opacity 0.2s ease, transform 0.2s ease;
   }
   .cta-btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
@@ -152,7 +144,7 @@ import Mark from '../Marks.astro';
     padding: 1rem 1.5rem;
     border: 1px solid var(--border-strong);
     color: var(--ink);
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-weight: 500;
     font-size: 0.875rem;
     letter-spacing: 0.08em;
@@ -177,7 +169,7 @@ import Mark from '../Marks.astro';
   }
   .cta-receipt-col { display: flex; flex-direction: column; gap: 0.5rem; }
   .cta-col-label {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;

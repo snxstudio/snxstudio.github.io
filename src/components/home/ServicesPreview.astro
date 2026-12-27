@@ -1,4 +1,5 @@
 ---
+import Outline from '../Outline.astro';
 import Mark from '../Marks.astro';
 
 const services = [
@@ -60,8 +61,7 @@ const services = [
         <span class="label label-mark">What we do</span>
         <h2 class="services-h2">
           Six disciplines.<br/>
-          <span class="services-accent">One studio.</span>
-          One brain.
+          <Outline text="One studio. One brain." />
         </h2>
       </div>
       <div class="services-header-right">
@@ -131,7 +131,6 @@ const services = [
     color: var(--ink);
     margin-top: 1.25rem;
   }
-  .services-accent { color: var(--accent); }
 
   .services-header-right {
     max-width: 460px;
@@ -147,7 +146,7 @@ const services = [
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.75rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -207,7 +206,7 @@ const services = [
     line-height: 1.05;
   }
   .service-role {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     color: var(--muted);
     font-size: clamp(0.8rem, 1.1vw, 0.9rem);
     letter-spacing: 0.02em;
@@ -232,7 +231,7 @@ const services = [
     gap: 0.4rem;
   }
   .service-stack li {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.6875rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;

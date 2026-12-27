@@ -1,4 +1,5 @@
 ---
+import Outline from '../components/Outline.astro';
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
@@ -140,7 +141,7 @@ const oss = [
         <span class="label label-mark animate-fade-in-up">Selected work</span>
         <h1 class="page-h1 animate-fade-in-up delay-200">
           Things that<br/>
-          <span class="accent">actually</span> shipped.
+          <Outline text="actually shipped." />
         </h1>
         <p class="lede animate-fade-in-up delay-400" style="max-width: 660px; margin-top: 1.5rem;">
           A working studio doesn't get the luxury of vapourware. Everything below is public —
@@ -217,7 +218,7 @@ const oss = [
         <header class="oss-header">
           <span class="label label-mark">Open source</span>
           <h2 class="oss-h2">
-            Tools we keep <span class="accent">in the open.</span>
+            Tools we keep <Outline text="in the open." />
           </h2>
         </header>
 
@@ -260,7 +261,6 @@ const oss = [
     letter-spacing: -0.045em;
     margin-top: 1.5rem;
   }
-  .page-h1 .accent { color: var(--accent); }
 
   .cases-section { padding: 0 0 clamp(4rem, 8vw, 7rem); border-top: 1px solid var(--ink); }
 
@@ -284,7 +284,7 @@ const oss = [
     align-items: baseline;
     gap: 1rem;
     flex-wrap: wrap;
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -326,7 +326,7 @@ const oss = [
     gap: 2rem;
   }
   .case-label {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-weight: 500;
     font-size: 0.7rem;
     letter-spacing: 0.1em;
@@ -371,7 +371,7 @@ const oss = [
     color: var(--ink);
   }
   .case-metric-label {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -387,7 +387,7 @@ const oss = [
     gap: 0.4rem;
   }
   .case-stack li {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.65rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -407,7 +407,6 @@ const oss = [
     letter-spacing: -0.04em;
     line-height: 1;
   }
-  .oss-h2 .accent { color: var(--accent); }
   .oss-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -442,7 +441,7 @@ const oss = [
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -453,7 +452,7 @@ const oss = [
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.75rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;

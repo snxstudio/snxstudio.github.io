@@ -1,4 +1,5 @@
 ---
+import Outline from '../Outline.astro';
 ---
 
 <section class="philosophy section" id="philosophy">
@@ -10,7 +11,7 @@
       <blockquote class="philosophy-quote reveal">
         <p>
           The best technology
-          <span class="phil-accent">disappears.</span>
+          <Outline text="disappears." />
           It doesn't announce itself with novelty or noise — it simply does the work,
           precisely as intended,
           <span class="phil-soft">leaving people the room to think.</span>
@@ -53,7 +54,7 @@
   .phil-tag {
     display: inline-block;
     margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.75rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -78,9 +79,6 @@
     font-weight: 500;
     color: var(--ink-2);
   }
-  .phil-accent {
-    color: var(--accent);
-  }
 
   .philosophy-cite {
     margin-top: clamp(2rem, 4vw, 3rem);
@@ -95,7 +93,7 @@
     flex-shrink: 0;
   }
   .cite-text {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;

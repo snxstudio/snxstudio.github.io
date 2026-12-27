@@ -1,40 +1,16 @@
 ---
+import logo from '../assets/snx-studio-small.svg?raw';
+
 interface Props {
   class?: string;
 }
 const { class: className = '' } = Astro.props;
 ---
 
-<a href="/" class:list={['logo', className]} aria-label="SNX Studio — Home">
-  <span class="logo-word">
-    <span class="logo-sn">SNX</span><span class="logo-dot">.</span><span class="logo-studio">/Studio</span>
-  </span>
-</a>
+<a href="/" class:list={['logo', className]} aria-label="SNX Studio — Home" set:html={logo} />
 
 <style>
-  .logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.625rem;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.0625rem;
-    letter-spacing: -0.025em;
-    color: var(--ink);
-    text-decoration: none;
-    transition: opacity 0.25s ease;
-  }
+  .logo { display: inline-block; transition: opacity 0.25s ease; }
   .logo:hover { opacity: 0.78; }
-
-  .logo-word { display: inline-flex; align-items: baseline; }
-  .logo-dot { color: var(--accent); }
-  .logo-studio {
-    font-family: var(--font-mono);
-    font-weight: 500;
-    font-size: 0.75rem;
-    color: var(--muted);
-    margin-left: 0.5rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
+  .logo :global(svg) { display: block; width: 72px; height: auto; }
 </style>

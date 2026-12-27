@@ -1,4 +1,5 @@
 ---
+import Outline from '../../../components/Outline.astro';
 import Layout from '../../../layouts/Layout.astro';
 import Nav from '../../../components/Nav.astro';
 import Footer from '../../../components/Footer.astro';
@@ -56,7 +57,7 @@ const promises = [
         <span class="label label-mark animate-fade-in-up">Web app · Pilot</span>
         <h1 class="page-h1 animate-fade-in-up delay-200">
           TiffinKit<br/>
-          <span class="accent">the mess, on one sheet.</span>
+          <Outline text="the mess, on one sheet." />
         </h1>
         <p class="lede animate-fade-in-up delay-400" style="max-width: 620px; margin-top: 1.5rem;">
           For tiffin and mess owners. Plans, payments, skips and the daily delivery list,
@@ -161,7 +162,6 @@ const promises = [
     letter-spacing: -0.045em;
     margin-top: 1.5rem;
   }
-  .page-h1 .accent { color: var(--accent); }
 
   .sk-icon {
     display: block;
@@ -178,7 +178,7 @@ const promises = [
     margin-top: 2rem;
   }
   .sk-link {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.75rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -222,7 +222,7 @@ const promises = [
   }
   .stat-num .plus { color: var(--accent); }
   .stat-label {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -248,7 +248,7 @@ const promises = [
   .sk-shots figcaption,
   .sk-caption {
     margin-top: 1rem;
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;

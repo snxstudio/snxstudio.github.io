@@ -1,4 +1,5 @@
 ---
+import Outline from '../Outline.astro';
 import { getCollection } from 'astro:content';
 
 // Sourced from the blog collection (single source of truth) so these
@@ -29,7 +30,7 @@ const notes = ordered.slice(0, 3).map((p, i) => ({
         <span class="label label-mark">Field notes</span>
         <h2 class="notes-h2">
           Theses, teardowns,<br/>
-          <span class="notes-accent">and other opinions</span><br/>
+          <Outline text="and other opinions" /><br/>
           you didn't ask for.
         </h2>
       </div>
@@ -96,8 +97,6 @@ const notes = ordered.slice(0, 3).map((p, i) => ({
     letter-spacing: -0.04em;
     margin-top: 1.25rem;
   }
-  .notes-h2 .accent { color: var(--accent); }
-  .notes-accent { color: var(--accent); }
   .notes-sub {
     max-width: 460px;
     font-family: var(--font-sans);
@@ -141,14 +140,14 @@ const notes = ordered.slice(0, 3).map((p, i) => ({
     margin-bottom: 0.5rem;
   }
   .note-num {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.75rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--accent);
   }
   .note-kicker {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.6875rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -189,7 +188,7 @@ const notes = ordered.slice(0, 3).map((p, i) => ({
     gap: 0.4rem;
   }
   .note-tags li {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.6875rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -201,7 +200,7 @@ const notes = ordered.slice(0, 3).map((p, i) => ({
   .note-meta {
     display: flex;
     justify-content: space-between;
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -216,8 +215,8 @@ const notes = ordered.slice(0, 3).map((p, i) => ({
   .status-pulse {
     width: 6px;
     height: 6px;
-    border-radius: 0;
-    background: var(--accent);
+    border-radius: 50%;
+    background: var(--blue);
     animation: pulseDot 2.4s ease-out infinite;
   }
 
@@ -226,7 +225,7 @@ const notes = ordered.slice(0, 3).map((p, i) => ({
     display: inline-flex;
     align-items: center;
     gap: 0.625rem;
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-weight: 400;
     font-size: 0.8125rem;
     letter-spacing: 0.1em;
@@ -237,9 +236,9 @@ const notes = ordered.slice(0, 3).map((p, i) => ({
     transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
   }
   .notes-link:hover {
-    color: #050506;
-    background-color: var(--accent);
-    border-color: var(--accent);
+    color: var(--ink);
+    background-color: var(--blue);
+    border-color: var(--blue);
   }
   .notes-link svg { transition: transform 0.25s ease; }
   .notes-link:hover svg { transform: translate(3px, -3px); }
