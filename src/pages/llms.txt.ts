@@ -3,7 +3,7 @@ import { products, searouteDownloadsK } from '../data/projects';
 export function GET() {
   return new Response(`# SNX Studio
 
-> SNX Studio is a small, senior-led technology studio in Bengaluru, India, designing and building web apps, AI systems, IoT, cloud infrastructure, and strategic advisory. It is led by Mayur Rawte. The studio's portfolio is the software it has built and maintains in the open — every claim on the site links to a public repository, licence, or download count.
+> SNX Studio is a small, senior-led technology studio designing and building web apps, AI systems, IoT, cloud infrastructure, and strategic advisory. It is led by Mayur Rawte. The studio's portfolio is the software it has built and maintains in the open — every claim on the site links to a public repository, licence, or download count.
 
 ## Site
 - Home: https://wearesnx.studio/
