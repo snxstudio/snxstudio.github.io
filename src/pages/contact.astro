@@ -12,7 +12,7 @@ const FORM_METHOD = 'GET';
 const FORM_ENCTYPE = 'text/plain';
 ---
 
-<Layout title="Contact — SNX Studio" description="Tell us what you're building. We reply within one working day, from a real human." keywords="contact SNX Studio, hire AI studio, AI development partnership, work with SNX, project enquiry">
+<Layout title="Contact — SNX Studio" description="Tell us what you're building. We reply within one working day, from a real human." keywords="contact SNX Studio, hire software studio, software development partner, work with SNX Studio, project enquiry">
   <Nav />
   <main>
     <!-- Hero -->
@@ -67,7 +67,7 @@ const FORM_ENCTYPE = 'text/plain';
             <div class="form-group">
               <label for="kind" class="form-label"><span class="form-num">05</span> What are we talking about?</label>
               <div class="form-pills" role="group" aria-label="Project type">
-                {['AI build', 'IoT system', 'Web platform', 'Design system', 'UX audit', 'Technical advisory', 'Something else'].map(t => (
+                {['Web platform', 'Design system', 'UX audit', 'AI build', 'IoT system', 'Technical advisory', 'Something else'].map(t => (
                   <label class="form-pill">
                     <input type="checkbox" name="kind" value={t} />
                     <span>{t}</span>
@@ -109,7 +109,7 @@ const FORM_ENCTYPE = 'text/plain';
             <div class="contact-block">
               <h3 class="contact-block-title">Already know what you need?</h3>
               <ul class="contact-block-list">
-                <li><a href="/services#ai" class="link-underline">AI-native engagement</a></li>
+                <li><a href="/services#ai" class="link-underline">AI engineering</a></li>
                 <li><a href="/services#design" class="link-underline">UX teardown / audit</a></li>
                 <li><a href="/services#advisory" class="link-underline">Technical advisory partnership</a></li>
               </ul>

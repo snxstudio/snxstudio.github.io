@@ -11,11 +11,11 @@ interface Props {
   noindex?: boolean;
 }
 
-const DEFAULT_KEYWORDS = 'SNX Studio, AI studio, AI-native development, technology studio, software studio, IoT development, design systems, SaaS development, technical advisory';
+const DEFAULT_KEYWORDS = 'SNX Studio, software studio, design studio, technology studio, design systems, SaaS development, AI engineering, IoT development, technical advisory';
 
 const {
   title,
-  description = 'AI-native technology & design studio. We design, build, and ship intelligent systems — SaaS, open-source, and commissioned work.',
+  description = 'We make hard software feel easy. SNX Studio designs, builds and ships its own products, open-source tools and client work.',
   keywords = DEFAULT_KEYWORDS,
   ogType = 'website',
   publishedTime,
@@ -38,7 +38,7 @@ const graph: Record<string, unknown>[] = [
     name: 'SNX Studio',
     url: SITE.toString(),
     logo: new URL('/favicon.svg', SITE).toString(),
-    description: 'AI-native technology & design studio building SaaS, open-source, and commissioned work.',
+    description: 'Software and design studio building its own products, open-source tools and client work.',
     sameAs: [
       'https://github.com/mayurrawte',
       'https://in.linkedin.com/in/mayurrawte',
