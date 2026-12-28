@@ -69,7 +69,7 @@ const capabilities = [
   const ripple = document.querySelector<HTMLElement>('.hero-ripple')!;
   const home = { x: 1936, y: 59.5 }, beat = 400;
 
-  // The dot stays still while one line becomes a switch, an eye, a chat, a pin and a camera, then the i of Studio.
+  // The dot stays still while one line becomes a switch, robot, pin, camera and rocket, then the i.
   // shapes.json holds 160 points for each, sampled once because doing it in the browser is slow on phones.
   const steps = shapes.length - 1, drawn = steps * beat, stem = 5;
   let frame = 0;
@@ -84,10 +84,9 @@ const capabilities = [
       if (time >= drawn) return line.setAttribute('d', '');
       const u = Math.min(1, (time % beat) / 260) - 1, morph = 1 + 2.4 * u ** 3 + 1.4 * u ** 2;
       const slide = n > 1 ? 0 : 190 * Math.cos(Math.PI * Math.min(1, Math.max(0, (time - 200) / 180)));
-      const blink = 1 - 0.9 * Math.exp(-(((time - 1.8 * beat) / 45) ** 2));
       const points = shapes[n].map(([fromX, fromY], i) => {
         const [toX, toY] = shapes[n + 1][i], x = fromX + (toX - fromX) * morph, y = fromY + (toY - fromY) * morph;
-        return `${(home.x + x + slide * (n ? 1 - morph : morph)).toFixed(1)} ${(home.y + y * blink).toFixed(1)}`;
+        return `${(home.x + x + slide * (n ? 1 - morph : morph)).toFixed(1)} ${(home.y + y).toFixed(1)}`;
       });
       line.setAttribute('d', `M${points.join('L')}Z`);
       frame = requestAnimationFrame(draw);
@@ -95,7 +94,7 @@ const capabilities = [
     frame = requestAnimationFrame(draw);
 
     dot.animate([{ transform: 'scale(1.12)' }, { transform: 'none', offset: 0.5 }, { transform: 'none' }], { duration: beat, iterations: steps });
-    for (const delay of [1.8 * beat - 85, drawn + 1500]) dot.animate([{ transform: 'none' }, { transform: 'scale(1, .1)' }, { transform: 'none' }], { duration: 170, delay });
+    dot.animate([{ transform: 'none' }, { transform: 'scale(1, .1)' }, { transform: 'none' }], { duration: 170, delay: drawn + 1500 });
     studio.forEach((path, n) => path.animate([{ strokeDasharray: '0 1' }, { strokeDasharray: '1 0' }], { duration: n === stem ? 1 : 700, delay: drawn - 60 + Math.abs(stem - n) * 45, easing: 'cubic-bezier(.6, 0, .2, 1)', fill: 'backwards' }));
     svg.querySelectorAll('.hero-letter').forEach((letter, n) => letter.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1.05)', offset: 0.6 }, { transform: 'none' }], { duration: 560, delay: drawn + 60 + (2 - n) * 80, easing: 'ease-out', fill: 'backwards' }));
 
