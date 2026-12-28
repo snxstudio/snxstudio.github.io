@@ -81,49 +81,51 @@ const principles = [
       </div>
     </section>
 
-    <!-- The X -->
-    <section class="section bg-surface-alt">
+    <!-- The dot -->
+    <section class="section bg-surface-alt" id="intro">
       <div class="container-wide">
-        <div class="x-grid reveal">
-          <aside class="x-side">
+        <div class="dot-grid reveal">
+          <aside class="dot-side">
             <span class="label label-mark">The mark</span>
-            <h2 class="x-h2">
-              Why <span class="outlined">X</span>
+            <h2 class="dot-h2">
+              Why <Outline text="the dot." />
             </h2>
-            <p class="x-sub serif-italic">
-              The X stands for the place where three things meet —
-              and the bet that the meeting point matters more than any one of them.
+            <p class="dot-sub serif-italic">
+              There is one blue dot in our logo, and it does two jobs. It is the
+              full stop after SNX and the dot on the i in Studio.
             </p>
           </aside>
 
-          <ol class="x-meanings" role="list">
+          <ol class="dot-meanings" role="list">
             <li>
               <span class="meaning-num numeral">01</span>
-              <h3>Intersection</h3>
+              <h3>A full stop</h3>
               <p>
-                Where design meets engineering, where strategy meets execution,
-                where human intent meets technical possibility. We live there.
+                It ends the line. We like to finish things: live, handed over,
+                and looked after once real people depend on them.
               </p>
             </li>
             <li>
               <span class="meaning-num numeral">02</span>
-              <h3>Multiplier</h3>
+              <h3>The dot on the i</h3>
               <p>
-                Technology should multiply human capability — not pile complexity
-                on top of work that was already hard. Every system we ship has to
-                pull its weight.
+                A small detail most people never notice. Leave it out, though,
+                and the whole word looks wrong.
               </p>
             </li>
             <li>
               <span class="meaning-num numeral">03</span>
-              <h3>Forward</h3>
+              <h3>One dot, many jobs</h3>
               <p>
-                X marks where we're headed. The next problem, the next product,
-                the next genuinely new tool — and the one after that.
+                In our intro the same dot is a switch, the middle of a record, a
+                camera lens, the centre of a neural network and the window of a
+                rocket. Then it comes home to the i.
               </p>
             </li>
           </ol>
         </div>
+
+        <video class="dot-film reveal" src="/intro/snx-studio-intro.mp4" poster="/intro/poster.jpg" width="1600" height="900" controls playsinline preload="none" aria-label="The SNX Studio intro, ten seconds, with sound"></video>
       </div>
     </section>
 
@@ -227,27 +229,27 @@ const principles = [
     line-height: 1.45;
   }
 
-  /* X section */
-  .x-grid {
+  /* Dot section */
+  .dot-grid {
     display: grid;
     grid-template-columns: 1fr 1.4fr;
     gap: clamp(2rem, 5vw, 5rem);
     align-items: start;
   }
-  .x-side { display: flex; flex-direction: column; gap: 1.25rem; }
-  .x-h2 {
+  .dot-side { display: flex; flex-direction: column; gap: 1.25rem; }
+  .dot-h2 {
     font-family: var(--font-display);
     font-weight: 700;
     font-size: clamp(3rem, 7vw, 6rem);
     letter-spacing: -0.04em;
   }
-  .x-sub {
+  .dot-sub {
     color: var(--ink-2);
     font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
     max-width: 360px;
   }
 
-  .x-meanings {
+  .dot-meanings {
     list-style: none;
     margin: 0;
     padding: 0;
@@ -255,7 +257,7 @@ const principles = [
     flex-direction: column;
     border-top: 1px solid var(--border);
   }
-  .x-meanings li {
+  .dot-meanings li {
     padding: 1.75rem 0;
     border-bottom: 1px solid var(--border);
     display: grid;
@@ -264,18 +266,24 @@ const principles = [
     align-items: start;
   }
   .meaning-num { font-size: 0.95rem; color: var(--accent); padding-top: 0.4rem; }
-  .x-meanings h3 {
+  .dot-meanings h3 {
     font-family: var(--font-display);
     font-weight: 700;
     font-size: clamp(1.25rem, 1.8vw, 1.625rem);
     margin-bottom: 0.5rem;
     letter-spacing: -0.025em;
   }
-  .x-meanings p {
+  .dot-meanings p {
     font-size: 0.9375rem;
     line-height: 1.65;
     color: var(--ink-2);
     grid-column: 2;
+  }
+
+  .dot-film {
+    width: 100%;
+    margin-top: clamp(2.5rem, 6vw, 5rem);
+    border: 1px solid var(--border);
   }
 
   /* Principles */
@@ -346,7 +354,7 @@ const principles = [
     .stat:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
   }
   @media (max-width: 768px) {
-    .x-grid { grid-template-columns: 1fr; }
+    .dot-grid { grid-template-columns: 1fr; }
     .principle { grid-template-columns: 60px 1fr; }
     .principle-desc { grid-column: 2; }
   }

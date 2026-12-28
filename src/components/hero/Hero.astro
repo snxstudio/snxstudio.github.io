@@ -1,5 +1,6 @@
 ---
 import logo from '../../assets/snx-studio.svg?raw';
+import { drawings } from '../../data/drawings';
 
 const [snx, studio] = [...logo.matchAll(/ d="([^"]+)"/g)].map((match) => match[1]);
 const capabilities = [
@@ -25,8 +26,12 @@ const capabilities = [
       <svg viewBox="28 -720 2467.8 1393" role="img" aria-label="SNX Studio">
         {snx.match(/M[^M]+/g)!.map((d) => <path class="hero-letter" d={d} />)}
         {studio.match(/M[^M]+/g)!.map((d) => <path class="hero-studio" d={d} pathLength="1" />)}
+        <g class="hero-net" transform="translate(1936 59.5)">
+          <path d={drawings.network.faint} />
+          {drawings.network.nodes!.map(([x, y]) => <circle cx={x} cy={y} r="17" />)}
+        </g>
         <path class="hero-line" />
-        <circle cx="1936" cy="59.5" r="98" />
+        <circle class="hero-dot" cx="1936" cy="59.5" r="98" />
       </svg>
     </h1>
 
@@ -47,6 +52,7 @@ const capabilities = [
       <div class="hero-actions">
         <a href="/contact" class="btn-primary">Start a conversation</a>
         <a href="/work" class="btn-ghost">See the work</a>
+        <a href="/about#intro" class="btn-ghost">Watch our intro</a>
       </div>
     </div>
   </div>
@@ -63,13 +69,13 @@ const capabilities = [
   import shapes from './shapes.json';
 
   const svg = document.querySelector<SVGSVGElement>('.hero-word svg')!;
-  const dot = svg.querySelector('circle')!;
+  const dot = svg.querySelector('.hero-dot')!;
   const line = svg.querySelector<SVGPathElement>('.hero-line')!;
   const studio = [...svg.querySelectorAll<SVGPathElement>('.hero-studio')];
   const ripple = document.querySelector<HTMLElement>('.hero-ripple')!;
   const home = { x: 1936, y: 59.5 }, beat = 400;
 
-  // The dot stays still while one line becomes a switch, a camera and a rocket, then the i.
+  // The dot stays still while one line becomes a switch, a camera, a network and a rocket, then the i.
   // shapes.json holds 160 points for each, sampled once because doing it in the browser is slow on phones.
   const steps = shapes.length - 1, drawn = steps * beat, stem = 5;
   let frame = 0;
@@ -94,6 +100,7 @@ const capabilities = [
     frame = requestAnimationFrame(draw);
 
     dot.animate([{ transform: 'scale(1.12)' }, { transform: 'none', offset: 0.5 }, { transform: 'none' }], { duration: beat, iterations: steps });
+    svg.querySelector('.hero-net')!.animate([{ opacity: 0 }, { opacity: 0.8, offset: 0.4 }, { opacity: 0.8, offset: 0.85 }, { opacity: 0 }], { duration: beat, delay: 2 * beat + 80 });
     dot.animate([{ transform: 'none' }, { transform: 'scale(1, .1)' }, { transform: 'none' }], { duration: 170, delay: drawn + 1500 });
     studio.forEach((path, n) => path.animate([{ strokeDasharray: '0 1' }, { strokeDasharray: '1 0' }], { duration: n === stem ? 1 : 700, delay: drawn - 60 + Math.abs(stem - n) * 45, easing: 'cubic-bezier(.6, 0, .2, 1)', fill: 'backwards' }));
     svg.querySelectorAll('.hero-letter').forEach((letter, n) => letter.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1.05)', offset: 0.6 }, { transform: 'none' }], { duration: 560, delay: drawn + 60 + (2 - n) * 80, easing: 'ease-out', fill: 'backwards' }));
@@ -173,10 +180,11 @@ const capabilities = [
   .hero-word svg { width: min(100%, 92svh); overflow: visible; cursor: pointer; }
   .hero-word path { fill: var(--hero-ink); }
   .hero-word .hero-studio, .hero-word .hero-line { fill: none; stroke: var(--hero-ink); stroke-width: 11; }
-  .hero-word circle { fill: var(--blue); }
-  .hero-letter, .hero-word circle { transform-box: fill-box; transform-origin: bottom; }
-  .hero-word circle { transform-origin: center; }
+  .hero-letter, .hero-dot { transform-box: fill-box; transform-origin: bottom; }
+  .hero-dot { fill: var(--blue); transform-origin: center; }
   .hero-word .hero-line { stroke-linejoin: round; }
+  .hero-net { opacity: 0; fill: var(--hero-ink); }
+  .hero-net path { fill: none; stroke: var(--hero-ink); stroke-width: 6; }
 
   /* Only the dot shows until the script starts; the logo appears by itself if it never does */
   @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
