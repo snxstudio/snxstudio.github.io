@@ -1,4 +1,5 @@
 ---
+import Drawing from '../components/Drawing.astro';
 import Outline from '../components/Outline.astro';
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
@@ -7,6 +8,7 @@ import Footer from '../components/Footer.astro';
 const services = [
   {
     id: 'ai',
+    drawing: 'network',
     num: '01',
     title: 'AI-native Engineering',
     lede: 'Build with the smartest model in the room — and the best architecture around it.',
@@ -25,6 +27,7 @@ const services = [
   },
   {
     id: 'iot',
+    drawing: 'switch',
     num: '02',
     title: 'Industrial IoT &amp; Edge Systems',
     lede: 'Hardware to dashboard. No missing layer, no mystery telemetry.',
@@ -43,6 +46,7 @@ const services = [
   },
   {
     id: 'web',
+    drawing: 'window',
     num: '03',
     title: 'Web Platforms &amp; Product Engineering',
     lede: 'Type-safe, production-first, designed to outlast the team that built it.',
@@ -61,6 +65,7 @@ const services = [
   },
   {
     id: 'design',
+    drawing: 'camera',
     num: '04',
     title: 'Design Systems &amp; UX Audits',
     lede: 'Opinions backed by craft. Sometimes the kind that ends up as a public teardown.',
@@ -79,6 +84,7 @@ const services = [
   },
   {
     id: 'cloud',
+    drawing: 'rocket',
     num: '05',
     title: 'Cloud Infrastructure &amp; DevEx',
     lede: 'Boring infra, beautiful pipelines. Invisible — until it saves you.',
@@ -97,6 +103,7 @@ const services = [
   },
   {
     id: 'advisory',
+    drawing: 'pawn',
     num: '06',
     title: 'Technical Advisory',
     lede: 'A senior brain in the room when it matters — engaged on the questions that compound.',
@@ -171,6 +178,8 @@ const services = [
               {s.stack.map(t => <li>{t}</li>)}
             </ul>
           </div>
+
+          <div class="service-drawing"><Drawing name={s.drawing} /></div>
         </div>
       </section>
     ))}
@@ -253,7 +262,7 @@ const services = [
   }
   .service-block-inner {
     display: grid;
-    grid-template-columns: 220px 1fr;
+    grid-template-columns: 220px 1fr minmax(0, 340px);
     gap: clamp(2rem, 5vw, 5rem);
     align-items: start;
   }
@@ -275,6 +284,10 @@ const services = [
 
   .service-body-col {
     max-width: 760px;
+  }
+  .service-drawing {
+    position: sticky;
+    top: 180px;
   }
   .service-h2 {
     font-family: var(--font-display);
@@ -363,11 +376,12 @@ const services = [
     max-width: 560px;
   }
 
+  @media (max-width: 1100px) {
+    .service-block-inner { grid-template-columns: 1fr 120px; gap: 1.5rem; }
+    .service-body-col { grid-row: 2; grid-column: 1 / -1; }
+    .service-drawing { position: static; }
+  }
   @media (max-width: 880px) {
-    .service-block-inner {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
     .service-meta {
       position: static;
       flex-direction: row;
