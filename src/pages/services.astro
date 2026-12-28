@@ -7,47 +7,9 @@ import Footer from '../components/Footer.astro';
 
 const services = [
   {
-    id: 'ai',
-    drawing: 'network',
-    num: '01',
-    title: 'AI-native Engineering',
-    lede: 'Build with the smartest model in the room — and the best architecture around it.',
-    body: [
-      'We build production AI systems on modern foundation models as a first-class platform — not a thin wrapper around a chat completion. That means prompt-cached pipelines, MCP-shaped tool surfaces, structured outputs, and agents with explicit guardrails.',
-      'Whether you\'re embedding intelligence inside an existing product or shipping an agent from scratch, we bring the patterns that survived our own production builds.',
-    ],
-    deliverables: [
-      'AI-native agents, with hard tool boundaries',
-      'Prompt-cached RAG pipelines',
-      'MCP servers for proprietary data',
-      'Evals, observability, drift monitoring',
-      'Cost &amp; latency tuning across model families',
-    ],
-    stack: ['Anthropic SDK', 'Agent SDK', 'MCP', 'TypeScript', 'Python'],
-  },
-  {
-    id: 'iot',
-    drawing: 'switch',
-    num: '02',
-    title: 'Industrial IoT &amp; Edge Systems',
-    lede: 'Hardware to dashboard. No missing layer, no mystery telemetry.',
-    body: [
-      'Connected devices generate enormous potential — and enormous complexity. We bridge the physical and the digital with reliable, observable pipelines: edge intelligence on cheap hardware, compressed transit over flaky networks, and dashboards that operations actually opens.',
-      'We bring the lessons from ELIOT, a drop-in prepaid smart-energy meter published in the International Journal of Computer Applications and second runner-up at the Kurnool finale of Smart India Hackathon 2018.',
-    ],
-    deliverables: [
-      'Sensor &amp; gateway architecture',
-      'Edge compute with Rust / C++',
-      'MQTT &amp; LoRa transport',
-      'Time-series storage (TimescaleDB / InfluxDB)',
-      'Operations dashboards &amp; alerting',
-    ],
-    stack: ['Embedded C', 'Rust', 'MQTT', 'LoRaWAN', 'Kubernetes'],
-  },
-  {
     id: 'web',
     drawing: 'window',
-    num: '03',
+    num: '01',
     title: 'Web Platforms &amp; Product Engineering',
     lede: 'Type-safe, production-first, designed to outlast the team that built it.',
     body: [
@@ -66,7 +28,7 @@ const services = [
   {
     id: 'design',
     drawing: 'camera',
-    num: '04',
+    num: '02',
     title: 'Design Systems &amp; UX Audits',
     lede: 'Opinions backed by craft. Sometimes the kind that ends up as a public teardown.',
     body: [
@@ -81,6 +43,44 @@ const services = [
       'Figma libraries kept in sync with code',
     ],
     stack: ['Figma', 'Storybook', 'Design Tokens', 'WCAG 2.2', 'Tailwind'],
+  },
+  {
+    id: 'ai',
+    drawing: 'network',
+    num: '03',
+    title: 'AI Engineering',
+    lede: 'Build with the smartest model in the room — and the best architecture around it.',
+    body: [
+      'We build production AI systems on modern foundation models as a first-class platform — not a thin wrapper around a chat completion. That means prompt-cached pipelines, MCP-shaped tool surfaces, structured outputs, and agents with explicit guardrails.',
+      'Whether you\'re embedding intelligence inside an existing product or shipping an agent from scratch, we bring the patterns that survived our own production builds.',
+    ],
+    deliverables: [
+      'AI agents, with hard tool boundaries',
+      'Prompt-cached RAG pipelines',
+      'MCP servers for proprietary data',
+      'Evals, observability, drift monitoring',
+      'Cost &amp; latency tuning across model families',
+    ],
+    stack: ['Anthropic SDK', 'Agent SDK', 'MCP', 'TypeScript', 'Python'],
+  },
+  {
+    id: 'iot',
+    drawing: 'switch',
+    num: '04',
+    title: 'Industrial IoT &amp; Edge Systems',
+    lede: 'Hardware to dashboard. No missing layer, no mystery telemetry.',
+    body: [
+      'Connected devices generate enormous potential — and enormous complexity. We bridge the physical and the digital with reliable, observable pipelines: edge intelligence on cheap hardware, compressed transit over flaky networks, and dashboards that operations actually opens.',
+      'We bring the lessons from ELIOT, a drop-in prepaid smart-energy meter published in the International Journal of Computer Applications and second runner-up at the Kurnool finale of Smart India Hackathon 2018.',
+    ],
+    deliverables: [
+      'Sensor &amp; gateway architecture',
+      'Edge compute with Rust / C++',
+      'MQTT &amp; LoRa transport',
+      'Time-series storage (TimescaleDB / InfluxDB)',
+      'Operations dashboards &amp; alerting',
+    ],
+    stack: ['Embedded C', 'Rust', 'MQTT', 'LoRaWAN', 'Kubernetes'],
   },
   {
     id: 'cloud',
@@ -123,7 +123,7 @@ const services = [
 ];
 ---
 
-<Layout title="Services — SNX Studio" description="AI-native systems, industrial IoT, web platforms, cloud, design systems &amp; UX audits, and senior technical advisory." keywords="AI development services, AI-native systems, industrial IoT development, web platform engineering, cloud architecture, design systems, UX audit, technical advisory, software consulting">
+<Layout title="Services — SNX Studio" description="Web platforms, design systems &amp; UX audits, AI engineering, industrial IoT, cloud, and senior technical advisory." keywords="web platform engineering, design systems, UX audit, AI engineering, industrial IoT development, cloud architecture, technical advisory, software consulting">
   <Nav />
   <main>
     <!-- Hero -->
@@ -135,8 +135,8 @@ const services = [
           <Outline text="One studio. One brain." />
         </h1>
         <p class="lede animate-fade-in-up delay-400" style="max-width: 660px; margin-top: 1.5rem;">
-          We're not a generalist agency. We're a focused team built around senior engineering,
-          opinionated design, and a deep bet on AI as the foundation of the next decade.
+          We're not a generalist agency. We're a small team of senior engineers and designers,
+          and we make hard software feel easy.
         </p>
       </div>
     </section>
