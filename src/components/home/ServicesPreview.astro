@@ -1,10 +1,11 @@
 ---
+import Drawing from '../Drawing.astro';
 import Outline from '../Outline.astro';
 import Mark from '../Marks.astro';
 
 const services = [
   {
-    num: '01',
+    drawing: 'network',
     title: 'AI-native Engineering',
     role: 'Build with the smartest model in the room.',
     desc: 'Production agents, RAG systems, prompt-cached pipelines, tool-use orchestration. We treat modern foundation models as a first-class platform — not a wrapper.',
@@ -12,7 +13,7 @@ const services = [
     href: '/services#ai',
   },
   {
-    num: '02',
+    drawing: 'switch',
     title: 'Industrial IoT & Edge Systems',
     role: 'Hardware to dashboard, no missing layer.',
     desc: 'Sensor meshes, edge intelligence, telemetry pipelines. Built on field-tested architectures — including a smart meter that placed third at the Kurnool finale of Smart India Hackathon 2018.',
@@ -20,7 +21,7 @@ const services = [
     href: '/services#iot',
   },
   {
-    num: '03',
+    drawing: 'window',
     title: 'Web Platforms & Product Engineering',
     role: 'Senior full-stack, end-to-end.',
     desc: 'TypeScript-first apps, type-safe APIs, infra-as-code. We ship production from week one and refuse to leave a half-finished platform behind.',
@@ -28,7 +29,7 @@ const services = [
     href: '/services#web',
   },
   {
-    num: '04',
+    drawing: 'camera',
     title: 'Design Systems & UX Audits',
     role: 'Opinions backed by craft.',
     desc: 'Token-driven design systems, accessibility audits, and full UX teardowns of broken flows — the kind we publish as theses (see our IRCTC Tatkal teardown).',
@@ -36,7 +37,7 @@ const services = [
     href: '/services#design',
   },
   {
-    num: '05',
+    drawing: 'rocket',
     title: 'Cloud Infrastructure & DevEx',
     role: 'Boring infra, beautiful pipelines.',
     desc: 'Multi-cloud architecture, CI/CD that actually catches things, observability that someone reads. Designed to be invisible — until you need it to save you.',
@@ -44,7 +45,7 @@ const services = [
     href: '/services#cloud',
   },
   {
-    num: '06',
+    drawing: 'pawn',
     title: 'Technical Advisory',
     role: 'A senior brain in the room when it matters.',
     desc: 'For early-stage teams: architecture reviews, technical due diligence, and a senior engineering perspective on the decisions that compound — not a consultancy with a deck.',
@@ -84,7 +85,7 @@ const services = [
       {services.map((service) => (
         <li class="service-row reveal">
           <a href={service.href} class="service-row-link">
-            <span class="service-num numeral">{service.num}</span>
+            <div class="service-drawing"><Drawing name={service.drawing} /></div>
             <div class="service-body">
               <h3 class="service-title">{service.title}</h3>
               <p class="service-role">{service.role}</p>
@@ -184,13 +185,7 @@ const services = [
     padding-left: clamp(1rem, 3vw, 2.5rem);
   }
 
-  .service-num {
-    font-size: 1.25rem;
-    color: var(--muted);
-    padding-top: 0.4rem;
-    transition: color 0.3s ease;
-  }
-  .service-row:hover .service-num { color: var(--accent); }
+  .service-drawing { max-width: 84px; }
 
   .service-body {
     display: flex;

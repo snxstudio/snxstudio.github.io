@@ -1,0 +1,23 @@
+---
+import { drawings } from '../data/drawings';
+
+const { name } = Astro.props;
+const { lines, faint, nodes = [], transform } = drawings[name];
+---
+
+<svg class="drawing" viewBox="-580 -580 1160 1160" aria-hidden="true">
+  <g transform={transform}>
+    {faint && <path class="faint" d={faint} />}
+    <path d={lines} />
+    {nodes.map(([x, y]) => <circle class="node" cx={x} cy={y} r="13" />)}
+    <circle r="98" />
+  </g>
+</svg>
+
+<style>
+  .drawing { width: 100%; overflow: visible; }
+  .drawing path { fill: none; stroke: var(--ink); stroke-width: 1.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .drawing .faint { opacity: 0.35; }
+  .drawing circle { fill: var(--blue); }
+  .drawing .node { fill: var(--ink); }
+</style>
