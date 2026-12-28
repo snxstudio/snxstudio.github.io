@@ -69,7 +69,7 @@ const capabilities = [
   const ripple = document.querySelector<HTMLElement>('.hero-ripple')!;
   const home = { x: 1936, y: 59.5 }, beat = 400;
 
-  // The dot stays still while one line becomes a switch, robot, pin, camera and rocket, then the i.
+  // The dot stays still while one line becomes a switch, a camera and a rocket, then the i.
   // shapes.json holds 160 points for each, sampled once because doing it in the browser is slow on phones.
   const steps = shapes.length - 1, drawn = steps * beat, stem = 5;
   let frame = 0;
